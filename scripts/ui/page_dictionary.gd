@@ -86,7 +86,9 @@ func has_prev_page() -> bool:
 
 func _apply_filter_and_rebuild() -> void:
 	_filtered_entries.clear()
-	for word_id in GameState.word_exposures.keys():
+	# Dev "Show all" switch: every bank word, met or not, in bank order.
+	var ids: Array = WordBank.words.keys() if GameState.dev_toggle("show_all_words") 			else GameState.word_exposures.keys()
+	for word_id in ids:
 		var word_data: Dictionary = WordBank.get_word(word_id)
 		if word_data.is_empty():
 			continue
@@ -106,7 +108,7 @@ func _render_page() -> void:
 		_add_entry(word_id, WordBank.get_word(word_id))
 
 func _passes_filter(word_data: Dictionary) -> bool:
-	if not _filter_category.is_empty() and word_data.get("category", "") != _filter_category:
+	if not _filter_category.is_empty() and _filter_category not in WordBank.categories_of(word_data):
 		return false
 	if _filter_query.is_empty():
 		return true

@@ -239,6 +239,9 @@ func _build_panels() -> void:
 	dictionary.add_spread(_dict_filter, _dict_list)
 	_dict_filter.filters_changed.connect(_dict_list.apply_filter)
 	_dict_filter.filters_changed.connect(func(_q, _c): dictionary.update_arrows())
+	dictionary.add_dev_toggle("show_all_words", "Show all", func():
+		_dict_list.refresh()
+		dictionary.update_arrows())
 	_add_panel("dictionary", dictionary)
 
 	var map := MenuPanel.new("Map")

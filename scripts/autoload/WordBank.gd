@@ -106,8 +106,23 @@ static func plain_form(form: String) -> String:
 		out = out.replace(pair[0], pair[1])
 	return out
 
-## Converts abbreviated and expanded part-of-speech labels to stable filter values.
+## A word with two classes ("Noun (n) / Verb (v)") keeps both: "noun / verb".
+const CATEGORY_SEPARATOR := " / "
+
+## Every class a word belongs to, e.g. ["noun", "verb"].
+func categories_of(word_data: Dictionary) -> Array:
+	return str(word_data.get("category", "uncategorized")).split(CATEGORY_SEPARATOR, false)
+
 func _normalize_category(raw_category: String) -> String:
+	var parts: Array = []
+	for part: String in raw_category.split("/", false):
+		var normalized := _normalize_one_category(part)
+		if normalized not in parts:
+			parts.append(normalized)
+	return CATEGORY_SEPARATOR.join(parts) if not parts.is_empty() else "uncategorized"
+
+## Converts abbreviated and expanded part-of-speech labels to stable filter values.
+func _normalize_one_category(raw_category: String) -> String:
 	# "conj." and "Conjunction (conj.)" are one category: drop the dot first.
 	var category := raw_category.strip_edges().to_lower().trim_suffix(".")
 	if category.is_empty():
@@ -123,8 +138,19 @@ func _normalize_category(raw_category: String) -> String:
 		return "adverb"
 	if category.contains("verb") or category == "v":
 		return "verb"
-	if category.contains("topic marker") or category == "tm" or category == "am":
+	if category.contains("marker") or category in ["tm", "am", "mk"]:
 		return "marker"
+	# Word classes from de la Cruz & Zorc's Aklanon dictionary (dem, intj, Dp).
+	if category.contains("demonstrative") or category == "dem":
+		return "demonstrative"
+	if category.contains("interjection") or category == "intj":
+		return "interjection"
+	if category.contains("particle") or category == "part":
+		return "particle"
+	if category.contains("preposition") or category == "prep":
+		return "preposition"
+	if category.contains("question") or category == "q":
+		return "question word"
 	if category.contains("adjective") or category == "adj":
 		return "adjective"
 	if category.contains("conjunction") or category == "conj":

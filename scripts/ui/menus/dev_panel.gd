@@ -46,14 +46,18 @@ func _init() -> void:
 	var dates: Array = []
 	var money: Array = []
 	var cards: Array = []
+	var words: Array = []
 	for entry: Dictionary in PageDevScript.DEV_WARP_TARGETS:
-		if entry.has("toggle_cards"):
+		if entry.has("toggle_cards") or entry.has("toggle_tier"):
 			continue
 		if entry.has("card"):
 			cards.append(entry)
 			continue
 		if entry.has("pesos"):
 			money.append(entry)
+			continue
+		if entry.has("learn_all"):
+			words.append(entry)
 			continue
 		if entry.has("time"):
 			times.append(entry)
@@ -66,11 +70,17 @@ func _init() -> void:
 	_add_group(_list, "Time", 0, _items.bind(times, _warps, 1))
 	_add_group(_list, "Date", 0, _items.bind(dates, _warps, 1))
 	_add_group(_list, "Money", 0, _items.bind(money, _warps, 1))
+	_add_group(_list, "Words", 0, _items.bind(words, _warps, 1))
 	var cards_btn: Button = _item_button(PageDevScript.cards_label(), 0, Callable())
 	cards_btn.pressed.connect(func():
 		GameState.set_dev_show_cards(not GameState.dev_show_cards)
 		cards_btn.text = PageDevScript.cards_label())
 	_list.add_child(cards_btn)
+	var tier_btn: Button = _item_button(PageDevScript.tier_label(), 0, Callable())
+	tier_btn.pressed.connect(func():
+		GameState.cycle_dev_tier()
+		tier_btn.text = PageDevScript.tier_label())
+	_list.add_child(tier_btn)
 	_add_group(_list, "Chapter cards", 0, _items.bind(cards, _warps, 1))
 	_add_group(_list, "Minigames & quizzes", 0, _items.bind(PageDevScript.DEV_MINIGAMES, _cutscenes, 1))
 	_add_group(_list, "Play cutscene", 0, _subgroups.bind(PageDevScript.DEV_CUTSCENES, _cutscenes))
