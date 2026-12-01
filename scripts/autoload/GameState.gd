@@ -77,9 +77,6 @@ func _ready() -> void:
 		dev_mode = bool(config.get_value(DEV_SETTINGS_SECTION, DEV_SETTINGS_KEY, false))
 		dev_show_cards = bool(config.get_value(DEV_SETTINGS_SECTION, DEV_SHOW_CARDS_KEY, false))
 		dev_tier = int(config.get_value(DEV_SETTINGS_SECTION, DEV_TIER_KEY, 0))
-	# Demo build (scripts/util/demo.gd): dev mode is never on in front of a panel.
-	if preload("res://scripts/util/demo.gd").is_on():
-		dev_mode = false
 
 ## Turns dev mode on/off and remembers it across restarts.
 func set_dev_mode(enabled: bool) -> void:

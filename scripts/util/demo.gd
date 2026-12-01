@@ -10,7 +10,9 @@
 #   - "Demo shortcuts" also opens a vocabulary quiz and a Habi-Habi round
 #     wherever the player stands (run sheet steps 6 and 7).
 #   - an NPC's "Review" is always the vocabulary quiz.
-#   - dev mode stays off and its switch is hidden from Settings.
+# Dev mode works as in the full game (off on install, Settings switch): turn it
+# on only when the panel asks for something outside the run sheet, then use
+# Restore demo saves, since Dev warps save over the slot in play.
 #
 # Its own Android package ("AkeanQuest Demo"), so it installs beside the normal
 # game and can never overwrite a player's saves.
