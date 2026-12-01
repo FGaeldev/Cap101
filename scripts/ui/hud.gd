@@ -193,19 +193,24 @@ func _build_dpad() -> void:
 	dpad.name = "DPad"
 	# Tucked into the bottom-left corner (not the joystick's spot, which needs
 	# room for its ring), so the thumb rests near the screen edge.
-	var center: Vector2 = Vector2(DPAD_MARGIN + DPAD_SIZE / 2.0, -(DPAD_MARGIN + DPAD_SIZE / 2.0))
+	# Demo build (scripts/util/demo.gd): a bigger pad for the live demo.
+	var demo := preload("res://scripts/util/demo.gd")
+	var size: float = DPAD_SIZE * (demo.DPAD_SCALE if demo.is_on() else 1.0)
+	var center: Vector2 = Vector2(DPAD_MARGIN + size / 2.0, -(DPAD_MARGIN + size / 2.0))
 	dpad.anchor_top = 1.0
 	dpad.anchor_bottom = 1.0
-	dpad.offset_left = center.x - DPAD_SIZE / 2.0
-	dpad.offset_right = center.x + DPAD_SIZE / 2.0
-	dpad.offset_top = center.y - DPAD_SIZE / 2.0
-	dpad.offset_bottom = center.y + DPAD_SIZE / 2.0
+	dpad.offset_left = center.x - size / 2.0
+	dpad.offset_right = center.x + size / 2.0
+	dpad.offset_top = center.y - size / 2.0
+	dpad.offset_bottom = center.y + size / 2.0
 	dpad.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	dpad.visible = false
 	# Taps on the pad must not reach world objects under it (Comp_Interactable).
 	dpad.add_to_group(InteractableComponent.TOUCH_BLOCKER_GROUP)
 	add_child(dpad)
-	move_child(dpad, joystick.get_index() + 1)
+	# Demo: the bigger pad reaches the quest panels; keep it on top so every
+	# key can be tapped (the panels' last lines go under it).
+	move_child(dpad, (quest_column if demo.is_on() else joystick).get_index() + 1)
 
 ## Shows the chosen movement control; the tutorial's "move" arrow points at it.
 func _apply_movement_controls() -> void:

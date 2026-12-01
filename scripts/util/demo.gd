@@ -25,6 +25,10 @@ const SAVES := {
 	2: "res://demo/saves/save_2.dat",
 	3: "res://demo/saves/save_3.dat",
 }
+## On-screen D-pad size against the full game's (hud.gd DPAD_SIZE), so it is
+## easy to hit while the phone is mirrored. It still grows with UI Scale.
+const DPAD_SCALE := 2.0
+
 ## The slot the demo is played from (Kalibo Public Market).
 const PLAY_SLOT := 3
 
