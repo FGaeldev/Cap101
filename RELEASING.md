@@ -55,6 +55,8 @@ It's the same game with these differences:
 - Three prepared saves (`demo/saves/save_1..3.dat`: Chapters 2, 3 and 4, slot 3 at
   the Kalibo Public Market) are copied into the slots on first launch.
 - Pause menu → Demo shortcuts: Vocabulary quiz, Habi-Habi round, Restore demo saves.
+- The on-screen D-pad is 2x the full game's size (`Demo.DPAD_SCALE`) and drawn
+  above the HUD quest panels, so all four keys stay tappable.
 - Nothing else differs: NPC Review and dev mode (off on install, switch in
   Settings) work as in the full game. Dev warps save over the slot in play, so
   use Restore demo saves afterwards. (v1.1.15-demo also forced Review to the quiz
