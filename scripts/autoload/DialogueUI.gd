@@ -241,6 +241,10 @@ func show_review() -> void:
 			weights["fishing"] = REVIEW_WEIGHTS["fishing"]
 
 	_current_component = null
+	# Demo build (scripts/util/demo.gd): Review is always the vocabulary quiz.
+	if preload("res://scripts/util/demo.gd").is_on():
+		show_review_quiz()
+		return
 	match WordBank._weighted_pick(weights):
 		"hangman":
 			show_standalone_minigame({"minigame_type": "hangman", "word_pool": hangman_pool}, _on_review_quiz_resolved)

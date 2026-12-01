@@ -45,6 +45,10 @@ func _ready() -> void:
 	music_slider.value_changed.connect(func(v: float): AudioManager.set_music_volume(v / 100.0))
 	sfx_slider.value_changed.connect(func(v: float): AudioManager.set_sfx_volume(v / 100.0))
 	dev_mode_toggle.toggled.connect(_on_dev_mode_toggled)
+	# Demo build (scripts/util/demo.gd): no Dev switch to tap by mistake.
+	if preload("res://scripts/util/demo.gd").is_on():
+		dev_mode_label.visible = false
+		dev_mode_toggle.visible = false
 	_build_ui_scale_row()
 	UIThemeApplier.apply_button_theme(quit_btn, "danger")
 	quit_btn.pressed.connect(func(): BookUI.confirm_exit_to_menu())

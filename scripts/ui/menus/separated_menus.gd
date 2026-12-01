@@ -19,6 +19,8 @@ const MenuPanel := preload("res://scripts/ui/menus/menu_panel.gd")
 const QuestsPanel := preload("res://scripts/ui/menus/quests_panel.gd")
 const AchievementsPanel := preload("res://scripts/ui/menus/achievements_panel.gd")
 const DevPanel := preload("res://scripts/ui/menus/dev_panel.gd")
+const DemoPanel := preload("res://scripts/ui/menus/demo_panel.gd")
+const Demo := preload("res://scripts/util/demo.gd")
 const LogPanel := preload("res://scripts/ui/menus/log_panel.gd")
 const ConfirmPopupScene := preload("res://scenes/ui/confirm_popup.tscn")
 const InstructionsPanel := preload("res://scripts/ui/instructions_panel.gd")
@@ -179,6 +181,11 @@ func _build_pause() -> void:
 	_dev_btn = MenuStyle.text_button("Dev menu", MenuStyle.ICON_DEV)
 	_dev_btn.pressed.connect(_open_from_pause.bind("dev"))
 	vbox.add_child(_dev_btn)
+	# Demo build only (scripts/util/demo.gd): quiz, Habi-Habi, restore saves.
+	if Demo.is_on():
+		var demo_btn := MenuStyle.text_button("Demo shortcuts", MenuStyle.ICON_DEV)
+		demo_btn.pressed.connect(_open_from_pause.bind("demo"))
+		vbox.add_child(demo_btn)
 	var exit_btn := MenuStyle.text_button("Exit to menu", MenuStyle.ICON_EXIT, "danger")
 	exit_btn.pressed.connect(BookUI.confirm_exit_to_menu)
 	vbox.add_child(exit_btn)
@@ -275,6 +282,8 @@ func _build_panels() -> void:
 			MenuStyle.icon_button(MenuStyle.ICON_NEXT, Vector2(20, 20)))
 
 	_add_panel("dev", DevPanel.new())
+	if Demo.is_on():
+		_add_panel("demo", DemoPanel.new())
 
 func _add_panel(id: String, panel: Control) -> void:
 	panel.back_pressed.connect(back)
