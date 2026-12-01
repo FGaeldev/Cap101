@@ -9,8 +9,8 @@
 #     "Demo shortcuts" (Restore demo saves), so every rehearsal starts the same.
 #   - "Demo shortcuts" also opens a vocabulary quiz and a Habi-Habi round
 #     wherever the player stands (run sheet steps 6 and 7).
-#   - an NPC's "Review" is always the vocabulary quiz.
-# Dev mode works as in the full game (off on install, Settings switch): turn it
+# Everything else is the full game, unchanged (an NPC's Review still rolls a
+# quiz or a mini-game). Dev mode works as in the full game (off on install, Settings switch): turn it
 # on only when the panel asks for something outside the run sheet, then use
 # Restore demo saves, since Dev warps save over the slot in play.
 #
