@@ -101,9 +101,13 @@ const DEV_WARP_TARGETS := [
 	{"label": "Date — Next week", "days": 7},
 	# Economy testing (docs/ECONOMY_PLAN.md): adds pesos without closing the menu.
 	{"label": "Money — +₱50", "pesos": 50},
+	# Fills the Dictionary with every bank word (saved; see GameState.dev_learn_all_words).
+	{"label": "Words — Learn all words", "learn_all": true},
 	# Chapter cards and notes (ChapterCard). The switch shows them even in dev mode;
 	# replays show one now, seen or not, without changing the save.
 	{"label": "", "toggle_cards": true},
+	# Difficulty tier override (GameState.dev_tier); word mastery is untouched.
+	{"label": "", "toggle_tier": true},
 	{"label": "Cards — Replay Chapter 1 card", "card": "chapter1"},
 	{"label": "Cards — Replay Chapter 2 card", "card": "chapter2"},
 	{"label": "Cards — Replay Chapter 3 card", "card": "chapter3"},
@@ -285,6 +289,10 @@ func _render_page() -> void:
 			add_button(cards_label(), func():
 				GameState.set_dev_show_cards(not GameState.dev_show_cards)
 				_render_page())
+		elif entry.has("toggle_tier"):
+			add_button(tier_label(), func():
+				GameState.cycle_dev_tier()
+				_render_page())
 		elif column == "warps":
 			add_button(entry["label"], _on_dev_warp_pressed.bind(entry))
 		elif entry.has("kind"):
@@ -300,6 +308,9 @@ func _on_dev_warp_pressed(target: Dictionary) -> void:
 	if target.has("pesos"):
 		RewardManager.award_pesos(int(target["pesos"]), "Dev")
 		GameState.save_game()
+		return
+	if target.has("learn_all"):
+		GameState.dev_learn_all_words()
 		return
 	if target.has("time"):
 		DayNightManager.set_hour(target["time"])
@@ -495,5 +506,9 @@ func _save_after_load(game: Node) -> void:
 	GameState.save_game()
 
 ## Label of the Dev switch for chapter cards in dev mode.
+static func tier_label() -> String:
+	var setting: String = "auto (%d)" % GameState.get_difficulty_tier() if GameState.dev_tier == 0 			else str(GameState.dev_tier)
+	return "Difficulty tier: %s (tap to switch)" % setting
+
 static func cards_label() -> String:
 	return "Chapter cards in dev mode: %s (tap to switch)" % ("on" if GameState.dev_show_cards else "off")

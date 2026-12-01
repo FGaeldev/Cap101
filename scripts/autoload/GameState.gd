@@ -65,6 +65,10 @@ const DEV_SETTINGS_KEY := "dev_mode"
 ## setting like dev_mode, never in a save.
 var dev_show_cards: bool = false
 const DEV_SHOW_CARDS_KEY := "show_chapter_cards"
+## Dev menu tier switch: 0 = follow mastery, 1..3 = use that tier while dev
+## mode is on. Device setting like dev_mode; word mastery is never touched.
+var dev_tier: int = 0
+const DEV_TIER_KEY := "dev_tier"
 
 func _ready() -> void:
 	_init_save_slots()
@@ -72,6 +76,7 @@ func _ready() -> void:
 	if config.load(DEV_SETTINGS_PATH) == OK:
 		dev_mode = bool(config.get_value(DEV_SETTINGS_SECTION, DEV_SETTINGS_KEY, false))
 		dev_show_cards = bool(config.get_value(DEV_SETTINGS_SECTION, DEV_SHOW_CARDS_KEY, false))
+		dev_tier = int(config.get_value(DEV_SETTINGS_SECTION, DEV_TIER_KEY, 0))
 
 ## Turns dev mode on/off and remembers it across restarts.
 func set_dev_mode(enabled: bool) -> void:
@@ -80,6 +85,7 @@ func set_dev_mode(enabled: bool) -> void:
 	config.load(DEV_SETTINGS_PATH)  # keeps other keys; a missing file is fine
 	config.set_value(DEV_SETTINGS_SECTION, DEV_SETTINGS_KEY, enabled)
 	config.save(DEV_SETTINGS_PATH)
+	mastery_changed.emit()  # the dev tier switch only counts in dev mode
 
 ## Turns "chapter cards in dev mode" on/off and remembers it across restarts.
 func set_dev_show_cards(enabled: bool) -> void:
@@ -89,8 +95,18 @@ func set_dev_show_cards(enabled: bool) -> void:
 	config.set_value(DEV_SETTINGS_SECTION, DEV_SHOW_CARDS_KEY, enabled)
 	config.save(DEV_SETTINGS_PATH)
 
+## Steps the dev tier switch Auto -> 1 -> 2 -> 3 -> Auto and remembers it.
+func cycle_dev_tier() -> void:
+	dev_tier = (dev_tier + 1) % (DIFFICULTY_TIER_MASTERY.size() + 2)
+	var config := ConfigFile.new()
+	config.load(DEV_SETTINGS_PATH)
+	config.set_value(DEV_SETTINGS_SECTION, DEV_TIER_KEY, dev_tier)
+	config.save(DEV_SETTINGS_PATH)
+	mastery_changed.emit()  # HUD tier bar and toast follow the new tier
+
 ## Dev cheat switches shown in the menus while dev mode is on:
-## "unlock_all_locations", "fair_price_zero" (map fares free), "show_all_quests".
+## "unlock_all_locations", "fair_price_zero" (map fares free), "show_all_quests",
+## "show_all_words" (Dictionary lists every bank word).
 ## Device settings in user://settings.cfg [dev], never in a save.
 var _dev_toggles: Dictionary = {}
 
@@ -269,8 +285,10 @@ func get_total_mastery() -> int:
 		total += int(points)
 	return total
 
-## 1, 2 or 3.
+## 1, 2 or 3. In dev mode the Dev menu's tier switch can override it.
 func get_difficulty_tier() -> int:
+	if dev_mode and dev_tier > 0:
+		return dev_tier
 	var total: int = get_total_mastery()
 	var tier: int = 1
 	for threshold in DIFFICULTY_TIER_MASTERY:
@@ -284,7 +302,8 @@ func get_tier_progress() -> float:
 	if tier > DIFFICULTY_TIER_MASTERY.size():
 		return 1.0
 	var start: int = DIFFICULTY_TIER_MASTERY[tier - 2] if tier > 1 else 0
-	return float(get_total_mastery() - start) / float(DIFFICULTY_TIER_MASTERY[tier - 1] - start)
+	# Clamped: a dev tier override can sit above or below the real mastery.
+	return clampf(float(get_total_mastery() - start) / float(DIFFICULTY_TIER_MASTERY[tier - 1] - start), 0.0, 1.0)
 
 ## Words in a crossword or word search, pairs in review memory match.
 func get_minigame_word_count() -> int:
@@ -517,6 +536,20 @@ func expose_word(word_id: String) -> void:
 	# Repeat exposures skipped -- count-only change, not worth a disk write.
 	if is_new:
 		save_game()
+
+## Dev menu "Learn all words": every bank word the player hasn't met goes into
+## their Dictionary (seen once), quietly: no new-word toasts. Saves the game,
+## unlike the dev switches. Returns how many words were added.
+func dev_learn_all_words() -> int:
+	var added := 0
+	for word_id: String in WordBank.words:
+		if not word_exposures.has(word_id):
+			word_exposures[word_id] = 1
+			added += 1
+	QuestManager.refresh_active_quests()
+	AchievementManager.check_new_unlocks()
+	save_game()
+	return added
 
 func get_exposure(word_id: String) -> int:
 	return word_exposures.get(word_id, 0)

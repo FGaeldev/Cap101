@@ -41,11 +41,9 @@ func _populate_categories() -> void:
 	category_dropdown.add_item("All")
 	var categories: Array[String] = []
 	for word_data in WordBank.words.values():
-		var category := str(word_data.get("category", "uncategorized"))
-		if category.is_empty():
-			category = "uncategorized"
-		if category not in categories:
-			categories.append(category)
+		for category: String in WordBank.categories_of(word_data):
+			if category not in categories:
+				categories.append(category)
 	categories.sort()
 	for category in categories:
 		category_dropdown.add_item(category.capitalize())
@@ -90,7 +88,7 @@ func _update_progress() -> void:
 		var in_dict: bool = GameState.is_in_dictionary(word_id)
 		if in_dict:
 			known += 1
-		if not category.is_empty() and str(WordBank.words[word_id].get("category", "")).to_lower() == category:
+		if not category.is_empty() and category in WordBank.categories_of(WordBank.words[word_id]):
 			cat_total += 1
 			if in_dict:
 				cat_known += 1

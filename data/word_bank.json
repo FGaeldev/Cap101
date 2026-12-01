@@ -210,7 +210,7 @@
     {
       "id": "w024",
       "akeanon": "baboy",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "pig",
       "verified": false,
@@ -219,7 +219,7 @@
     {
       "id": "w025",
       "akeanon": "baea",
-      "category": "",
+      "category": "Particle (part) / Adverb (adv.)",
       "area": "chapter2",
       "gloss": "By the way",
       "verified": false,
@@ -228,7 +228,7 @@
     {
       "id": "w026",
       "akeanon": "baeas",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter4",
       "gloss": "Sand",
       "verified": false,
@@ -246,7 +246,7 @@
     {
       "id": "w028",
       "akeanon": "bag-o",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "new",
       "verified": false,
@@ -255,7 +255,7 @@
     {
       "id": "w029",
       "akeanon": "bago",
-      "category": "",
+      "category": "Conjunction (conj.)",
       "area": "chapter3",
       "gloss": "Before",
       "verified": false,
@@ -264,7 +264,7 @@
     {
       "id": "w030",
       "akeanon": "bagyo",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter4",
       "gloss": "Storm",
       "verified": false,
@@ -273,7 +273,7 @@
     {
       "id": "w031",
       "akeanon": "bakae",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter3",
       "gloss": "Buy",
       "verified": false,
@@ -282,7 +282,7 @@
     {
       "id": "w032",
       "akeanon": "baligya",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter3",
       "gloss": "Sell",
       "verified": false,
@@ -300,7 +300,7 @@
     {
       "id": "w034",
       "akeanon": "bangon",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter3",
       "gloss": "Rise",
       "verified": false,
@@ -309,7 +309,7 @@
     {
       "id": "w035",
       "akeanon": "batuna",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter3",
       "gloss": "Accept/ Receive",
       "verified": false,
@@ -318,7 +318,7 @@
     {
       "id": "w036",
       "akeanon": "batyag",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter5",
       "gloss": "feel",
       "verified": false,
@@ -327,7 +327,7 @@
     {
       "id": "w037",
       "akeanon": "baybay",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter4",
       "gloss": "shore",
       "verified": false,
@@ -336,7 +336,7 @@
     {
       "id": "w038",
       "akeanon": "berde",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "green",
       "verified": true,
@@ -354,7 +354,7 @@
     {
       "id": "w042",
       "akeanon": "bisita",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter3",
       "gloss": "Visitor",
       "verified": false,
@@ -363,7 +363,7 @@
     {
       "id": "w043",
       "akeanon": "bituon",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "star",
       "verified": false,
@@ -372,7 +372,7 @@
     {
       "id": "w044",
       "akeanon": "bug-at",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter3",
       "gloss": "Heavy",
       "verified": false,
@@ -381,7 +381,7 @@
     {
       "id": "w045",
       "akeanon": "bukon",
-      "category": "",
+      "category": "Negative (neg)",
       "area": "chapter3",
       "gloss": "Not",
       "verified": false,
@@ -390,7 +390,7 @@
     {
       "id": "w046",
       "akeanon": "bukon eamang",
-      "category": "",
+      "category": "Phrase",
       "area": "chapter5",
       "gloss": "Not just",
       "verified": false,
@@ -408,7 +408,7 @@
     {
       "id": "w048",
       "akeanon": "daeagan",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter5",
       "gloss": "to run",
       "verified": false,
@@ -417,7 +417,7 @@
     {
       "id": "w049",
       "akeanon": "dahan",
-      "category": "",
+      "category": "Verb (v) / Interjection (intj)",
       "area": "chapter2",
       "gloss": "Be careful / Take care",
       "verified": false,
@@ -426,7 +426,7 @@
     {
       "id": "w050",
       "akeanon": "dasig",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter3",
       "gloss": "Fast",
       "verified": false,
@@ -435,7 +435,7 @@
     {
       "id": "w051",
       "akeanon": "dato",
-      "category": "",
+      "category": "Demonstrative (dem)",
       "area": "chapter2",
       "gloss": "that / it",
       "verified": false,
@@ -444,7 +444,7 @@
     {
       "id": "w052",
       "akeanon": "daya",
-      "category": "",
+      "category": "Demonstrative (dem)",
       "area": "chapter2",
       "gloss": "this",
       "verified": false,
@@ -453,7 +453,7 @@
     {
       "id": "w053",
       "akeanon": "dayon",
-      "category": "",
+      "category": "Particle (part)",
       "area": "chapter3",
       "gloss": "Then/ Continue",
       "verified": false,
@@ -462,7 +462,7 @@
     {
       "id": "w054",
       "akeanon": "daywa",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter1",
       "gloss": "two",
       "verified": false,
@@ -471,7 +471,7 @@
     {
       "id": "w055",
       "akeanon": "do",
-      "category": "",
+      "category": "Marker (mk)",
       "area": "chapter2",
       "gloss": "is",
       "verified": false,
@@ -480,7 +480,7 @@
     {
       "id": "w056",
       "akeanon": "dueaw",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "yellow",
       "verified": false,
@@ -489,7 +489,7 @@
     {
       "id": "w057",
       "akeanon": "eambong",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter3",
       "gloss": "Clothes / shirt / clothing",
       "verified": false,
@@ -498,7 +498,7 @@
     {
       "id": "w059",
       "akeanon": "eang",
-      "category": "",
+      "category": "Particle (part)",
       "area": "chapter3",
       "gloss": "Just",
       "verified": false,
@@ -507,7 +507,7 @@
     {
       "id": "w060",
       "akeanon": "eangoy",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter6",
       "gloss": "swim",
       "verified": false,
@@ -516,7 +516,7 @@
     {
       "id": "w061",
       "akeanon": "eskuylahan",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "school",
       "verified": false,
@@ -525,7 +525,7 @@
     {
       "id": "w062",
       "akeanon": "eugta",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter4",
       "gloss": "Soil",
       "verified": false,
@@ -534,7 +534,7 @@
     {
       "id": "w063",
       "akeanon": "gakapyot",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter4",
       "gloss": "Hold/ Cling",
       "verified": false,
@@ -544,7 +544,7 @@
       "id": "w064",
       "practice": false,
       "akeanon": "gali",
-      "category": "",
+      "category": "Particle (part)",
       "area": "chapter2",
       "gloss": "oh",
       "verified": false,
@@ -553,7 +553,7 @@
     {
       "id": "w065",
       "akeanon": "gapasaeamat",
-      "category": "",
+      "category": "Verb (v) / Noun (n)",
       "area": "chapter5",
       "gloss": "thanksgiving",
       "verified": false,
@@ -562,7 +562,7 @@
     {
       "id": "w066",
       "akeanon": "gid",
-      "category": "",
+      "category": "Particle (part)",
       "area": "chapter3",
       "gloss": "Really/ Truly",
       "verified": false,
@@ -571,7 +571,7 @@
     {
       "id": "w067",
       "akeanon": "ginhabi (?)",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter3",
       "gloss": "Weave/ Weaving",
       "verified": false,
@@ -580,7 +580,7 @@
     {
       "id": "w068",
       "akeanon": "gusto",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter2",
       "gloss": "want",
       "verified": false,
@@ -589,7 +589,7 @@
     {
       "id": "w069",
       "akeanon": "gutom",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter5",
       "gloss": "hunger",
       "verified": false,
@@ -598,7 +598,7 @@
     {
       "id": "w070",
       "akeanon": "gwapa",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter6",
       "gloss": "beautiful (of a woman)",
       "verified": false,
@@ -607,7 +607,7 @@
     {
       "id": "w071",
       "akeanon": "gwapo",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter6",
       "gloss": "handsome (of a man)",
       "verified": false,
@@ -616,7 +616,7 @@
     {
       "id": "w072",
       "akeanon": "halin",
-      "category": "",
+      "category": "Preposition (prep)",
       "area": "chapter2",
       "gloss": "From (variant)",
       "verified": false,
@@ -625,7 +625,7 @@
     {
       "id": "w073",
       "akeanon": "hambae",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter3",
       "gloss": "Speak",
       "verified": false,
@@ -634,7 +634,7 @@
     {
       "id": "w074",
       "akeanon": "hambaeunon",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter4",
       "gloss": "Words/Sayings",
       "verified": false,
@@ -643,7 +643,7 @@
     {
       "id": "w075",
       "akeanon": "hara",
-      "category": "",
+      "category": "Demonstrative (dem)",
       "area": "chapter2",
       "gloss": "this / here",
       "verified": false,
@@ -652,7 +652,7 @@
     {
       "id": "w076",
       "akeanon": "hay",
-      "category": "",
+      "category": "Conjunction (conj.) / Marker (mk)",
       "area": "chapter4",
       "gloss": "is / because",
       "verified": false,
@@ -661,7 +661,7 @@
     {
       "id": "w078",
       "akeanon": "himo",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter3",
       "gloss": "Create/ Do",
       "verified": false,
@@ -670,7 +670,7 @@
     {
       "id": "w079",
       "akeanon": "hinay",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter3",
       "gloss": "Slow/ Weak",
       "verified": false,
@@ -679,7 +679,7 @@
     {
       "id": "w080",
       "akeanon": "humay",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "cooked rice",
       "verified": true,
@@ -688,7 +688,7 @@
     {
       "id": "w081",
       "akeanon": "huo",
-      "category": "",
+      "category": "Interjection (intj)",
       "area": "chapter1",
       "gloss": "yes",
       "verified": false,
@@ -697,7 +697,7 @@
     {
       "id": "w082",
       "akeanon": "igto",
-      "category": "",
+      "category": "Demonstrative (dem)",
       "area": "chapter2",
       "gloss": "there",
       "verified": false,
@@ -706,7 +706,7 @@
     {
       "id": "w083",
       "akeanon": "ka",
-      "category": "",
+      "category": "Pronoun (pro)",
       "area": "chapter1",
       "gloss": "you (sing.)",
       "verified": false,
@@ -715,7 +715,7 @@
     {
       "id": "w084",
       "akeanon": "imaw",
-      "category": "",
+      "category": "Pronoun (pro)",
       "area": "chapter1",
       "gloss": "he / she / it",
       "verified": true,
@@ -733,7 +733,7 @@
     {
       "id": "w086",
       "akeanon": "indi",
-      "category": "",
+      "category": "Negative (neg)",
       "area": "chapter1",
       "gloss": "no",
       "verified": false,
@@ -742,7 +742,7 @@
     {
       "id": "w087",
       "akeanon": "ing",
-      "category": "",
+      "category": "Pronoun (pro)",
       "area": "chapter2",
       "gloss": "your",
       "verified": false,
@@ -751,7 +751,7 @@
     {
       "id": "w088",
       "akeanon": "inom",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter5",
       "gloss": "to drink",
       "verified": false,
@@ -760,7 +760,7 @@
     {
       "id": "w089",
       "akeanon": "inyo",
-      "category": "",
+      "category": "Pronoun (pro)",
       "area": "chapter3",
       "gloss": "Your",
       "verified": false,
@@ -769,7 +769,7 @@
     {
       "id": "w090",
       "akeanon": "isaea",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter1",
       "gloss": "one",
       "verified": false,
@@ -778,7 +778,7 @@
     {
       "id": "w091",
       "akeanon": "isda",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "fish",
       "verified": true,
@@ -787,7 +787,7 @@
     {
       "id": "w092",
       "akeanon": "it",
-      "category": "",
+      "category": "Marker (mk)",
       "area": "chapter2",
       "gloss": "of",
       "verified": false,
@@ -796,7 +796,7 @@
     {
       "id": "w093",
       "akeanon": "itlog",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "egg",
       "verified": false,
@@ -805,7 +805,7 @@
     {
       "id": "w094",
       "akeanon": "itom",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "black",
       "verified": false,
@@ -814,7 +814,7 @@
     {
       "id": "w095",
       "akeanon": "iya",
-      "category": "",
+      "category": "Demonstrative (dem)",
       "area": "chapter2",
       "gloss": "here",
       "verified": false,
@@ -823,7 +823,7 @@
     {
       "id": "w096",
       "akeanon": "kaabo",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter6",
       "gloss": "many",
       "verified": false,
@@ -832,7 +832,7 @@
     {
       "id": "w097",
       "akeanon": "kabuhi",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "life",
       "verified": false,
@@ -841,7 +841,7 @@
     {
       "id": "w098",
       "akeanon": "kaeainan",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter4",
       "gloss": "Danger",
       "verified": false,
@@ -850,7 +850,7 @@
     {
       "id": "w099",
       "akeanon": "kakon",
-      "category": "",
+      "category": "Pronoun (pro)",
       "area": "chapter3",
       "gloss": "Me",
       "verified": false,
@@ -859,7 +859,7 @@
     {
       "id": "w100",
       "akeanon": "kalipay",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter5",
       "gloss": "happiness",
       "verified": false,
@@ -886,7 +886,7 @@
     {
       "id": "w103",
       "akeanon": "kamusta",
-      "category": "",
+      "category": "Phrase",
       "area": "chapter1",
       "gloss": "how are you",
       "verified": false,
@@ -895,7 +895,7 @@
     {
       "id": "w104",
       "akeanon": "kan-on",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "rice",
       "verified": false,
@@ -913,7 +913,7 @@
     {
       "id": "w106",
       "akeanon": "kape",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "coffee",
       "verified": false,
@@ -922,7 +922,7 @@
     {
       "id": "w107",
       "akeanon": "karne",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "meat",
       "verified": false,
@@ -931,7 +931,7 @@
     {
       "id": "w108",
       "akeanon": "kasadyahan",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter5",
       "gloss": "joy",
       "verified": false,
@@ -940,7 +940,7 @@
     {
       "id": "w109",
       "akeanon": "kasubo",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter5",
       "gloss": "sadness",
       "verified": false,
@@ -949,7 +949,7 @@
     {
       "id": "w110",
       "akeanon": "katamnan/taeamnan",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter3",
       "gloss": "Farm/ Plantation",
       "verified": false,
@@ -958,7 +958,7 @@
     {
       "id": "w111",
       "akeanon": "kaya",
-      "category": "",
+      "category": "Conjunction (conj.) / Adjective (adj.)",
       "area": "chapter4",
       "gloss": "So/ Capable",
       "verified": false,
@@ -967,7 +967,7 @@
     {
       "id": "w112",
       "akeanon": "kilaea",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter5",
       "gloss": "famous",
       "verified": false,
@@ -1003,7 +1003,7 @@
     {
       "id": "w116",
       "akeanon": "kueba",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter5",
       "gloss": "fear",
       "verified": false,
@@ -1012,7 +1012,7 @@
     {
       "id": "w117",
       "akeanon": "kultura",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter4",
       "gloss": "Culture",
       "verified": false,
@@ -1021,7 +1021,7 @@
     {
       "id": "w118",
       "akeanon": "kundi",
-      "category": "",
+      "category": "Conjunction (conj.)",
       "area": "chapter4",
       "gloss": "but (rather), instead",
       "verified": false,
@@ -1039,7 +1039,7 @@
     {
       "id": "w120",
       "akeanon": "kuntra",
-      "category": "",
+      "category": "Preposition (prep)",
       "area": "chapter3",
       "gloss": "Against",
       "verified": false,
@@ -1048,7 +1048,7 @@
     {
       "id": "w121",
       "akeanon": "kwarto",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "room",
       "verified": false,
@@ -1057,7 +1057,7 @@
     {
       "id": "w122",
       "akeanon": "lamisa",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "table",
       "verified": false,
@@ -1066,7 +1066,7 @@
     {
       "id": "w123",
       "akeanon": "lima",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter1",
       "gloss": "five",
       "verified": false,
@@ -1075,7 +1075,7 @@
     {
       "id": "w124",
       "akeanon": "lingkuran",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "chair",
       "verified": false,
@@ -1084,7 +1084,7 @@
     {
       "id": "w125",
       "akeanon": "lipati",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter6",
       "gloss": "forget",
       "verified": false,
@@ -1093,7 +1093,7 @@
     {
       "id": "w126",
       "akeanon": "lola",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter1",
       "gloss": "grandma",
       "verified": false,
@@ -1102,7 +1102,7 @@
     {
       "id": "w127",
       "akeanon": "lugar",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "place",
       "verified": false,
@@ -1111,7 +1111,7 @@
     {
       "id": "w128",
       "akeanon": "mabahoe",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "big",
       "verified": false,
@@ -1120,7 +1120,7 @@
     {
       "id": "w129",
       "akeanon": "mabakae",
-      "category": "",
+      "category": "Conjunction (conj.)",
       "area": "chapter6",
       "gloss": "but",
       "verified": false,
@@ -1129,7 +1129,7 @@
     {
       "id": "w130",
       "akeanon": "mabuot",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter6",
       "gloss": "kind / good-natured",
       "verified": false,
@@ -1138,7 +1138,7 @@
     {
       "id": "w131",
       "akeanon": "madali",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "easy",
       "verified": false,
@@ -1147,7 +1147,7 @@
     {
       "id": "w132",
       "akeanon": "maeain",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter3",
       "gloss": "Bad",
       "verified": false,
@@ -1156,7 +1156,7 @@
     {
       "id": "w133",
       "akeanon": "maeapit",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "near",
       "verified": false,
@@ -1165,7 +1165,7 @@
     {
       "id": "w134",
       "akeanon": "maeayo",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "far",
       "verified": false,
@@ -1174,7 +1174,7 @@
     {
       "id": "w135",
       "akeanon": "maeuya",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter4",
       "gloss": "Weak",
       "verified": false,
@@ -1183,7 +1183,7 @@
     {
       "id": "w136",
       "akeanon": "magatao",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter4",
       "gloss": "Give/ Provide/ Cause",
       "verified": false,
@@ -1192,7 +1192,7 @@
     {
       "id": "w137",
       "akeanon": "magbalik",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter1",
       "gloss": "to return",
       "verified": false,
@@ -1201,7 +1201,7 @@
     {
       "id": "w138",
       "akeanon": "magkantigo",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter1",
       "gloss": "to be able to learn",
       "verified": false,
@@ -1210,7 +1210,7 @@
     {
       "id": "w139",
       "akeanon": "magpamunit",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter4",
       "gloss": "Fishing",
       "verified": false,
@@ -1219,7 +1219,7 @@
     {
       "id": "w140",
       "akeanon": "magpanahi",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter2",
       "gloss": "To sew or weave",
       "verified": false,
@@ -1228,7 +1228,7 @@
     {
       "id": "w141",
       "akeanon": "magphuway",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter6",
       "gloss": "rest",
       "verified": false,
@@ -1237,7 +1237,7 @@
     {
       "id": "w142",
       "akeanon": "magtuon",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter2",
       "gloss": "To learn",
       "verified": false,
@@ -1246,7 +1246,7 @@
     {
       "id": "w143",
       "akeanon": "mahigko",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter4",
       "gloss": "Dirty",
       "verified": false,
@@ -1255,7 +1255,7 @@
     {
       "id": "w144",
       "akeanon": "maisog",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter4",
       "gloss": "Brave",
       "verified": false,
@@ -1264,7 +1264,7 @@
     {
       "id": "w145",
       "akeanon": "maisot",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "small",
       "verified": false,
@@ -1273,7 +1273,7 @@
     {
       "id": "w146",
       "akeanon": "makaagto",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter2",
       "gloss": "To arrive",
       "verified": false,
@@ -1291,7 +1291,7 @@
     {
       "id": "w148",
       "akeanon": "makita",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter2",
       "gloss": "To see",
       "verified": false,
@@ -1300,7 +1300,7 @@
     {
       "id": "w149",
       "akeanon": "malimpyo",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter4",
       "gloss": "Clean",
       "verified": false,
@@ -1309,7 +1309,7 @@
     {
       "id": "w150",
       "akeanon": "maliya",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter3",
       "gloss": "Come here",
       "verified": false,
@@ -1318,7 +1318,7 @@
     {
       "id": "w151",
       "akeanon": "man",
-      "category": "",
+      "category": "Particle (part)",
       "area": "chapter3",
       "gloss": "Also",
       "verified": false,
@@ -1327,7 +1327,7 @@
     {
       "id": "w152",
       "akeanon": "manok",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "chicken",
       "verified": false,
@@ -1345,7 +1345,7 @@
     {
       "id": "w154",
       "akeanon": "mapa",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "map",
       "verified": false,
@@ -1354,7 +1354,7 @@
     {
       "id": "w155",
       "akeanon": "mas",
-      "category": "",
+      "category": "Adverb (adv.)",
       "area": "chapter2",
       "gloss": "More likely",
       "verified": false,
@@ -1363,7 +1363,7 @@
     {
       "id": "w156",
       "akeanon": "masamad",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter4",
       "gloss": "Damage",
       "verified": false,
@@ -1372,7 +1372,7 @@
     {
       "id": "w157",
       "akeanon": "masimba",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter2",
       "gloss": "To worship",
       "verified": false,
@@ -1381,7 +1381,7 @@
     {
       "id": "w158",
       "akeanon": "masunod",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "next",
       "verified": false,
@@ -1390,7 +1390,7 @@
     {
       "id": "w159",
       "akeanon": "matam-is",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "sweet",
       "verified": false,
@@ -1399,7 +1399,7 @@
     {
       "id": "w160",
       "akeanon": "matuod",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "True/real",
       "verified": false,
@@ -1408,7 +1408,7 @@
     {
       "id": "w161",
       "akeanon": "maugan",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter3",
       "gloss": "Light",
       "verified": false,
@@ -1417,7 +1417,7 @@
     {
       "id": "w162",
       "akeanon": "may",
-      "category": "",
+      "category": "Verb (v) / Particle (part)",
       "area": "chapter3",
       "gloss": "Have",
       "verified": false,
@@ -1426,7 +1426,7 @@
     {
       "id": "w163",
       "akeanon": "mayad",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "good (variant) / good",
       "verified": false,
@@ -1435,7 +1435,7 @@
     {
       "id": "w164",
       "akeanon": "mayad-ayad",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter1",
       "gloss": "Good (morning,evening)",
       "verified": false,
@@ -1444,7 +1444,7 @@
     {
       "id": "w165",
       "akeanon": "medyo",
-      "category": "",
+      "category": "Adverb (adv.)",
       "area": "chapter2",
       "gloss": "A little bit",
       "verified": false,
@@ -1453,7 +1453,7 @@
     {
       "id": "w166",
       "akeanon": "mga",
-      "category": "",
+      "category": "Marker (mk)",
       "area": "chapter2",
       "gloss": "these / Those",
       "verified": false,
@@ -1462,7 +1462,7 @@
     {
       "id": "w168",
       "akeanon": "mo",
-      "category": "",
+      "category": "Pronoun (pro)",
       "area": "chapter3",
       "gloss": "You",
       "verified": false,
@@ -1480,7 +1480,7 @@
     {
       "id": "w170",
       "akeanon": "naba",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter3",
       "gloss": "Short",
       "verified": false,
@@ -1489,7 +1489,7 @@
     {
       "id": "w171",
       "akeanon": "naghalin",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter1",
       "gloss": "From/to leave",
       "verified": false,
@@ -1498,7 +1498,7 @@
     {
       "id": "w172",
       "akeanon": "naghimo",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter6",
       "gloss": "Made it",
       "verified": false,
@@ -1507,7 +1507,7 @@
     {
       "id": "w173",
       "akeanon": "nahidlaw",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter1",
       "gloss": "to miss / feel homesick",
       "verified": false,
@@ -1516,7 +1516,7 @@
     {
       "id": "w174",
       "akeanon": "namon",
-      "category": "",
+      "category": "Pronoun (pro)",
       "area": "chapter2",
       "gloss": "our / We",
       "verified": false,
@@ -1525,7 +1525,7 @@
     {
       "id": "w176",
       "akeanon": "nanay",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter1",
       "gloss": "mother",
       "verified": false,
@@ -1535,7 +1535,7 @@
       "id": "w177",
       "practice": false,
       "akeanon": "nangangawa",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter3",
       "gloss": "Surprise/ Wonder",
       "verified": false,
@@ -1544,7 +1544,7 @@
     {
       "id": "w178",
       "akeanon": "napueo",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "ten",
       "verified": false,
@@ -1553,7 +1553,7 @@
     {
       "id": "w179",
       "akeanon": "natun-an",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter4",
       "gloss": "Learned",
       "verified": false,
@@ -1562,7 +1562,7 @@
     {
       "id": "w180",
       "akeanon": "nga",
-      "category": "",
+      "category": "Marker (mk)",
       "area": "chapter2",
       "gloss": "that / of",
       "verified": false,
@@ -1571,7 +1571,7 @@
     {
       "id": "w181",
       "akeanon": "ngara",
-      "category": "",
+      "category": "Demonstrative (dem)",
       "area": "chapter6",
       "gloss": "this",
       "verified": false,
@@ -1580,7 +1580,7 @@
     {
       "id": "w182",
       "akeanon": "o",
-      "category": "",
+      "category": "Conjunction (conj.)",
       "area": "chapter5",
       "gloss": "or",
       "verified": false,
@@ -1589,7 +1589,7 @@
     {
       "id": "w183",
       "akeanon": "pag-higugma",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter5",
       "gloss": "love",
       "verified": false,
@@ -1598,7 +1598,7 @@
     {
       "id": "w184",
       "akeanon": "pagbiyahe",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter3",
       "gloss": "Trip/ Journey",
       "verified": false,
@@ -1616,7 +1616,7 @@
     {
       "id": "w186",
       "akeanon": "pagtuo",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "faith",
       "verified": false,
@@ -1625,7 +1625,7 @@
     {
       "id": "w187",
       "akeanon": "pamati",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter4",
       "gloss": "Listen / to listen / feel",
       "verified": false,
@@ -1634,7 +1634,7 @@
     {
       "id": "w188",
       "akeanon": "panakayon",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter6",
       "gloss": "ride",
       "verified": false,
@@ -1643,7 +1643,7 @@
     {
       "id": "w189",
       "akeanon": "pangabay",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter2",
       "gloss": "To ask for something nicely",
       "verified": false,
@@ -1652,7 +1652,7 @@
     {
       "id": "w190",
       "akeanon": "pangaean",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "name",
       "verified": false,
@@ -1661,7 +1661,7 @@
     {
       "id": "w191",
       "akeanon": "para",
-      "category": "",
+      "category": "Preposition (prep)",
       "area": "chapter3",
       "gloss": "For",
       "verified": false,
@@ -1670,7 +1670,7 @@
     {
       "id": "w192",
       "akeanon": "paspas",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter3",
       "gloss": "Fast",
       "verified": false,
@@ -1679,7 +1679,7 @@
     {
       "id": "w193",
       "akeanon": "pati",
-      "category": "",
+      "category": "Conjunction (conj.)",
       "area": "chapter4",
       "gloss": "As well",
       "verified": false,
@@ -1688,7 +1688,7 @@
     {
       "id": "w194",
       "akeanon": "piña",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "pineapple",
       "verified": false,
@@ -1697,7 +1697,7 @@
     {
       "id": "w195",
       "akeanon": "pinakamasunuron",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "The most devoted to attending, or most obedient",
       "verified": false,
@@ -1706,7 +1706,7 @@
     {
       "id": "w196",
       "akeanon": "pito",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "seven",
       "verified": false,
@@ -1715,7 +1715,7 @@
     {
       "id": "w197",
       "akeanon": "protektahan",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter4",
       "gloss": "Protect/ to protect",
       "verified": false,
@@ -1724,7 +1724,7 @@
     {
       "id": "w198",
       "akeanon": "puea",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "red",
       "verified": false,
@@ -1733,7 +1733,7 @@
     {
       "id": "w199",
       "akeanon": "puti",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter2",
       "gloss": "white",
       "verified": false,
@@ -1742,7 +1742,7 @@
     {
       "id": "w200",
       "akeanon": "pyesta",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "festival",
       "verified": false,
@@ -1751,7 +1751,7 @@
     {
       "id": "w201",
       "akeanon": "raya",
-      "category": "",
+      "category": "Demonstrative (dem)",
       "area": "chapter2",
       "gloss": "this",
       "verified": false,
@@ -1760,7 +1760,7 @@
     {
       "id": "w202",
       "akeanon": "ro",
-      "category": "",
+      "category": "Marker (mk)",
       "area": "chapter2",
       "gloss": "the",
       "verified": false,
@@ -1769,7 +1769,7 @@
     {
       "id": "w203",
       "akeanon": "sa",
-      "category": "",
+      "category": "Marker (mk)",
       "area": "chapter2",
       "gloss": "In",
       "verified": false,
@@ -1778,7 +1778,7 @@
     {
       "id": "w205",
       "akeanon": "sabat",
-      "category": "",
+      "category": "Noun (n) / Verb (v)",
       "area": "chapter3",
       "gloss": "Answer",
       "verified": false,
@@ -1787,7 +1787,7 @@
     {
       "id": "w206",
       "akeanon": "saeamat",
-      "category": "",
+      "category": "Interjection (intj)",
       "area": "chapter1",
       "gloss": "thank you",
       "verified": true,
@@ -1796,7 +1796,7 @@
     {
       "id": "w207",
       "akeanon": "saewae",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "pants",
       "verified": false,
@@ -1832,7 +1832,7 @@
     {
       "id": "w211",
       "akeanon": "saot",
-      "category": "",
+      "category": "Noun (n) / Verb (v)",
       "area": "chapter5",
       "gloss": "dance",
       "verified": false,
@@ -1841,7 +1841,7 @@
     {
       "id": "w212",
       "akeanon": "sapatos",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "shoes",
       "verified": false,
@@ -1850,7 +1850,7 @@
     {
       "id": "w213",
       "akeanon": "sige",
-      "category": "",
+      "category": "Interjection (intj)",
       "area": "chapter1",
       "gloss": "okay / go ahead",
       "verified": false,
@@ -1859,7 +1859,7 @@
     {
       "id": "w214",
       "akeanon": "siin",
-      "category": "",
+      "category": "Question word (q)",
       "area": "chapter1",
       "gloss": "where",
       "verified": false,
@@ -1868,7 +1868,7 @@
     {
       "id": "w215",
       "akeanon": "siyam",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "nine",
       "verified": false,
@@ -1877,7 +1877,7 @@
     {
       "id": "w216",
       "akeanon": "suki",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "Regular customer",
       "verified": false,
@@ -1886,7 +1886,7 @@
     {
       "id": "w217",
       "akeanon": "sunod",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter1",
       "gloss": "follow",
       "verified": false,
@@ -1895,7 +1895,7 @@
     {
       "id": "w218",
       "akeanon": "taas",
-      "category": "",
+      "category": "Adjective (adj.)",
       "area": "chapter3",
       "gloss": "Tall",
       "verified": false,
@@ -1913,7 +1913,7 @@
     {
       "id": "w220",
       "akeanon": "tamboe",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter5",
       "gloss": "drum",
       "verified": false,
@@ -1922,7 +1922,7 @@
     {
       "id": "w221",
       "akeanon": "tanan",
-      "category": "",
+      "category": "Adjective (adj.) / Pronoun (pro)",
       "area": "chapter2",
       "gloss": "all / everyone",
       "verified": false,
@@ -1931,7 +1931,7 @@
     {
       "id": "w223",
       "akeanon": "tan-awa",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter2",
       "gloss": "look",
       "verified": false,
@@ -1940,7 +1940,7 @@
     {
       "id": "w224",
       "akeanon": "tanda",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter3",
       "gloss": "Mark/ Token",
       "verified": false,
@@ -1949,7 +1949,7 @@
     {
       "id": "w225",
       "akeanon": "tanom",
-      "category": "",
+      "category": "Noun (n) / Verb (v)",
       "area": "chapter4",
       "gloss": "Plant",
       "verified": false,
@@ -1967,7 +1967,7 @@
     {
       "id": "w227",
       "akeanon": "tatlo",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter1",
       "gloss": "three",
       "verified": false,
@@ -1976,7 +1976,7 @@
     {
       "id": "w228",
       "akeanon": "tawo",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "person",
       "verified": false,
@@ -1985,7 +1985,7 @@
     {
       "id": "w229",
       "akeanon": "tikang",
-      "category": "",
+      "category": "Noun (n) / Verb (v)",
       "area": "chapter4",
       "gloss": "Step/ Walk",
       "verified": false,
@@ -1994,7 +1994,7 @@
     {
       "id": "w230",
       "akeanon": "tinapay",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "bread",
       "verified": false,
@@ -2003,7 +2003,7 @@
     {
       "id": "w231",
       "akeanon": "trabaho",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "work / job",
       "verified": false,
@@ -2012,7 +2012,7 @@
     {
       "id": "w232",
       "akeanon": "tsaa",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter6",
       "gloss": "tea",
       "verified": false,
@@ -2021,7 +2021,7 @@
     {
       "id": "w233",
       "akeanon": "tubi",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "water",
       "verified": true,
@@ -2030,7 +2030,7 @@
     {
       "id": "w234",
       "akeanon": "tueog",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter5",
       "gloss": "to sleep",
       "verified": false,
@@ -2039,7 +2039,7 @@
     {
       "id": "w235",
       "akeanon": "tyempo",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter3",
       "gloss": "Weather/ Timing",
       "verified": false,
@@ -2048,7 +2048,7 @@
     {
       "id": "w236",
       "akeanon": "ubra",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter2",
       "gloss": "work",
       "verified": false,
@@ -2057,7 +2057,7 @@
     {
       "id": "w237",
       "akeanon": "ugaling",
-      "category": "",
+      "category": "Conjunction (conj.)",
       "area": "chapter5",
       "gloss": "but",
       "verified": false,
@@ -2066,7 +2066,7 @@
     {
       "id": "w238",
       "akeanon": "ugat",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter4",
       "gloss": "Root",
       "verified": false,
@@ -2075,7 +2075,7 @@
     {
       "id": "w239",
       "akeanon": "uhaw",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter5",
       "gloss": "thirst",
       "verified": false,
@@ -2084,7 +2084,7 @@
     {
       "id": "w240",
       "akeanon": "una",
-      "category": "",
+      "category": "Demonstrative (dem) / Adjective (adj.)",
       "area": "chapter2",
       "gloss": "that (near listener) / First",
       "verified": false,
@@ -2093,7 +2093,7 @@
     {
       "id": "w242",
       "akeanon": "unga",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter1",
       "gloss": "child",
       "verified": false,
@@ -2102,7 +2102,7 @@
     {
       "id": "w243",
       "akeanon": "uwa",
-      "category": "",
+      "category": "Negative (neg)",
       "area": "chapter3",
       "gloss": "None",
       "verified": false,
@@ -2111,7 +2111,7 @@
     {
       "id": "w244",
       "akeanon": "waeo",
-      "category": "",
+      "category": "Noun (n)",
       "area": "chapter2",
       "gloss": "eight",
       "verified": false,
@@ -2120,7 +2120,7 @@
     {
       "id": "w245",
       "akeanon": "warang",
-      "category": "",
+      "category": "Verb (v)",
       "area": "chapter6",
       "gloss": "travel",
       "verified": false,
@@ -2226,11 +2226,11 @@
       "source": ""
     },
     {"id": "w257", "akeanon": "ginhaboe", "category": "Noun (n)", "area": "chapter3", "gloss": "woven work, weaving", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
-    {"id": "w258", "akeanon": "uwat kaso", "category": "", "area": "chapter3", "gloss": "no problem (lit. there's no case)", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
+    {"id": "w258", "akeanon": "uwat kaso", "category": "Phrase", "area": "chapter3", "gloss": "no problem (lit. there's no case)", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w259", "akeanon": "tanum", "category": "Noun (n)", "area": "chapter3", "gloss": "plant", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w260", "akeanon": "abo-abo", "category": "Adjective (adj.)", "area": "chapter3", "gloss": "a lot, plenty", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w261", "akeanon": "pa", "category": "Adverb (adv.)", "area": "chapter3", "gloss": "still, more", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
-    {"id": "w262", "akeanon": "kinahangean", "category": "", "area": "chapter3", "gloss": "need, needed", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
+    {"id": "w262", "akeanon": "kinahangean", "category": "Verb (v)", "area": "chapter3", "gloss": "need, needed", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w263", "akeanon": "ubrahon", "category": "Verb (v)", "area": "chapter3", "gloss": "to be worked on, to make", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w264", "akeanon": "maging", "category": "Verb (v)", "area": "chapter3", "gloss": "to become", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w265", "akeanon": "ra", "category": "Pronoun (pro)", "area": "chapter3", "gloss": "it, this", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
@@ -2244,12 +2244,12 @@
     {"id": "w273", "akeanon": "liko", "category": "Verb (v)", "area": "chapter3", "gloss": "to turn", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w274", "akeanon": "tuo", "category": "Noun (n)", "area": "chapter3", "gloss": "right (direction)", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w275", "akeanon": "waea", "category": "Noun (n)", "area": "chapter3", "gloss": "left (direction)", "verified": true, "source": "Ch3 storyboard review 2026-11-16; verified by user 2026-11-16"},
-    {"id": "w276", "akeanon": "pwede", "category": "", "area": "chapter3", "gloss": "can, may, possible; acceptable, qualified", "verified": true, "source": "Zorc dictionary; meanings confirmed by user 2026-11-16"},
+    {"id": "w276", "akeanon": "pwede", "category": "Verb (v)", "area": "chapter3", "gloss": "can, may, possible; acceptable, qualified", "verified": true, "source": "Zorc dictionary; meanings confirmed by user 2026-11-16"},
     {"id": "w277", "akeanon": "eon", "category": "Adverb (adv.)", "area": "chapter3", "gloss": "already, now", "verified": false, "source": "Zorc dictionary (marks a finished action)"},
-    {"id": "w278", "practice": false, "akeanon": "abah", "category": "", "area": "chapter3", "gloss": "oh! (surprise or praise)", "verified": false, "source": "Ch3 storyboard; not found in Zorc scan"},
+    {"id": "w278", "practice": false, "akeanon": "abah", "category": "Interjection (intj)", "area": "chapter3", "gloss": "oh! (surprise or praise)", "verified": false, "source": "Ch3 storyboard; not found in Zorc scan"},
     {"id": "w279", "akeanon": "sayod", "category": "Verb (v)", "area": "chapter3", "gloss": "to know", "verified": false, "source": "Zorc dictionary"},
     {"id": "w280", "akeanon": "bulok", "category": "Adjective (adj.)", "area": "chapter3", "gloss": "no good, worthless, of very poor quality, lousy", "verified": true, "source": "Zorc dictionary; meanings confirmed by user 2026-11-16"},
-    {"id": "w281", "akeanon": "karon", "category": "", "area": "chapter3", "gloss": "that; over there", "verified": true, "source": "Confirmed by user 2026-11-16"},
+    {"id": "w281", "akeanon": "karon", "category": "Demonstrative (dem)", "area": "chapter3", "gloss": "that; over there", "verified": true, "source": "Confirmed by user 2026-11-16"},
     {"id": "w282", "akeanon": "komunidad", "category": "Noun (n)", "area": "chapter3", "gloss": "community", "verified": false, "source": "From Spanish; not in Zorc"},
     {"id": "w283", "akeanon": "libro", "category": "Noun (n)", "area": "chapter3", "gloss": "book", "verified": false, "source": "Zorc dictionary (from Spanish)"},
     {"id": "w284", "akeanon": "agod", "category": "Conjunction (conj.)", "area": "chapter3", "gloss": "so that", "verified": false, "source": "Zorc dictionary examples"},
@@ -2258,18 +2258,18 @@
     {"id": "w287", "akeanon": "balik", "category": "Verb (v)", "area": "chapter3", "gloss": "to return, come back", "verified": true, "source": "Zorc dictionary; confirmed by user 2026-11-16"},
     {"id": "w288", "akeanon": "oras", "category": "Noun (n)", "area": "chapter3", "gloss": "time, hour", "verified": false, "source": "Zorc dictionary"},
     {"id": "w289", "akeanon": "hinay-hinay", "category": "Adverb (adv.)", "area": "chapter3", "gloss": "little by little, slowly", "verified": false, "source": "Ch3 dialogue (Rose explains it in scene 4)"},
-    {"id": "w290", "akeanon": "sangkiri", "category": "", "area": "chapter3", "gloss": "a little, a bit (root kiri)", "verified": false, "source": "Ch3 storyboard review 2026-11-16"},
+    {"id": "w290", "akeanon": "sangkiri", "category": "Adverb (adv.)", "area": "chapter3", "gloss": "a little, a bit (root kiri)", "verified": false, "source": "Ch3 storyboard review 2026-11-16"},
     {"id": "w291", "akeanon": "bugas", "category": "Noun (n)", "area": "chapter2", "gloss": "uncooked rice", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w292", "akeanon": "ano", "category": "Pronoun (pro)", "area": "chapter2", "gloss": "what", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w293", "akeanon": "ruyon", "category": "Pronoun (pro)", "area": "chapter2", "gloss": "that, near us both", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w294", "akeanon": "duyon", "category": "Pronoun (pro)", "area": "chapter2", "gloss": "that, near us both", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w295", "akeanon": "tindahan", "category": "Noun (n)", "area": "chapter2", "gloss": "market, store", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w296", "akeanon": "manirbyus", "category": "Verb (v)", "area": "chapter2", "gloss": "to get nervous (ma- + nirbyus, a loan word)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
-    {"id": "w297", "practice": false, "akeanon": "abaw", "category": "", "area": "chapter2", "gloss": "wow", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
+    {"id": "w297", "practice": false, "akeanon": "abaw", "category": "Interjection (intj)", "area": "chapter2", "gloss": "wow", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w298", "akeanon": "batian", "category": "Verb (v)", "area": "chapter2", "gloss": "to hear, to listen to", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
-    {"id": "w299", "practice": false, "akeanon": "ho", "category": "", "area": "chapter2", "gloss": "respect word, said to someone older", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
+    {"id": "w299", "practice": false, "akeanon": "ho", "category": "Particle (part)", "area": "chapter2", "gloss": "respect word, said to someone older", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w300", "akeanon": "nong", "category": "Noun (n)", "area": "chapter2", "gloss": "title for an older man (short for manong)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
-    {"id": "w301", "practice": false, "akeanon": "hay", "category": "", "area": "chapter2", "gloss": "hey (calling someone)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
+    {"id": "w301", "practice": false, "akeanon": "hay", "category": "Interjection (intj)", "area": "chapter2", "gloss": "hey (calling someone)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w302", "akeanon": "eab-as", "category": "Adjective (adj.)", "area": "chapter2", "gloss": "fresh (produce)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w303", "akeanon": "kato", "category": "Adverb (adv.)", "area": "chapter2", "gloss": "back then", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w304", "akeanon": "pirme", "category": "Adverb (adv.)", "area": "chapter2", "gloss": "always", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
@@ -2278,8 +2278,8 @@
     {"id": "w307", "akeanon": "simba", "category": "Noun (n)", "area": "chapter2", "gloss": "mass, church service", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w308", "akeanon": "magsimba", "category": "Verb (v)", "area": "chapter2", "gloss": "to go to mass", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w309", "akeanon": "ninyo", "category": "Pronoun (pro)", "area": "chapter2", "gloss": "your (more than one)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
-    {"id": "w310", "akeanon": "ni", "category": "", "area": "chapter2", "gloss": "of (before a name)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
-    {"id": "w311", "akeanon": "ga", "category": "", "area": "chapter2", "gloss": "is doing, does (an ongoing or regular action)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
+    {"id": "w310", "akeanon": "ni", "category": "Marker (mk)", "area": "chapter2", "gloss": "of (before a name)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
+    {"id": "w311", "akeanon": "ga", "category": "Particle (part)", "area": "chapter2", "gloss": "is doing, does (an ongoing or regular action)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w312", "akeanon": "Lunes", "category": "Noun (n)", "area": "chapter2", "gloss": "Monday", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w313", "akeanon": "Martes", "category": "Noun (n)", "area": "chapter2", "gloss": "Tuesday", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w314", "akeanon": "Miyerkoles", "category": "Noun (n)", "area": "chapter2", "gloss": "Wednesday", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
@@ -2287,50 +2287,50 @@
     {"id": "w316", "akeanon": "Biyernes", "category": "Noun (n)", "area": "chapter2", "gloss": "Friday", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w317", "akeanon": "Sabado", "category": "Noun (n)", "area": "chapter2", "gloss": "Saturday", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w318", "akeanon": "Domingo", "category": "Noun (n)", "area": "chapter2", "gloss": "Sunday", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
-    {"id": "w319", "akeanon": "idto", "category": "", "area": "chapter2", "gloss": "there (also igto)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
+    {"id": "w319", "akeanon": "idto", "category": "Demonstrative (dem)", "area": "chapter2", "gloss": "there (also igto)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w320", "akeanon": "magdahan", "category": "Verb (v)", "area": "chapter2", "gloss": "to be careful (mag- + dahan)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w321", "akeanon": "inyong", "category": "Pronoun (pro)", "area": "chapter2", "gloss": "your (more than one; inyo nga)", "verified": true, "source": "Ch2 storyboard review 2026-11-16; verified by user 2026-11-16"},
     {"id": "w322", "akeanon": "pahuway", "category": "Verb (v)", "area": "all", "gloss": "to rest, take a break", "verified": true, "source": "Idle-talk review 2026-11-18; verified by user"},
-    {"id": "w323", "akeanon": "anay", "category": "", "area": "all", "gloss": "first, for a while", "verified": true, "source": "Idle-talk review 2026-11-18; verified by user"},
-    {"id": "w324", "akeanon": "makaron", "category": "", "area": "all", "gloss": "today, now", "verified": true, "source": "Idle-talk review 2026-11-18; verified by user; de la Cruz & Zorc Vol. 1: makaron (now)"},
-    {"id": "w325", "akeanon": "mosyon", "category": "", "area": "all", "gloss": "let's go, come on (root mos)", "verified": true, "source": "Idle-talk review 2026-11-18; verified by user; de la Cruz & Zorc Vol. 1: mos (come on)"},
-    {"id": "w326", "akeanon": "maliyon", "category": "", "area": "all", "gloss": "let's go (root mali)", "verified": true, "source": "Idle-talk review 2026-11-18; verified by user"},
-    {"id": "w327", "akeanon": "anong", "category": "", "area": "all", "gloss": "what (ano nga)", "verified": false, "source": "Idle-talk review 2026-11-18; contraction like inyong"},
+    {"id": "w323", "akeanon": "anay", "category": "Particle (part)", "area": "all", "gloss": "first, for a while", "verified": true, "source": "Idle-talk review 2026-11-18; verified by user"},
+    {"id": "w324", "akeanon": "makaron", "category": "Adverb (adv.)", "area": "all", "gloss": "today, now", "verified": true, "source": "Idle-talk review 2026-11-18; verified by user; de la Cruz & Zorc Vol. 1: makaron (now)"},
+    {"id": "w325", "akeanon": "mosyon", "category": "Verb (v)", "area": "all", "gloss": "let's go, come on (root mos)", "verified": true, "source": "Idle-talk review 2026-11-18; verified by user; de la Cruz & Zorc Vol. 1: mos (come on)"},
+    {"id": "w326", "akeanon": "maliyon", "category": "Verb (v)", "area": "all", "gloss": "let's go (root mali)", "verified": true, "source": "Idle-talk review 2026-11-18; verified by user"},
+    {"id": "w327", "akeanon": "anong", "category": "Question word (q)", "area": "all", "gloss": "what (ano nga)", "verified": false, "source": "Idle-talk review 2026-11-18; contraction like inyong"},
     {"id": "w328", "akeanon": "pagkatueog", "category": "Verb (v)", "area": "all", "gloss": "to fall asleep, sleep (pagka- + tueog)", "verified": false, "source": "Idle-talk review 2026-11-18; spelling joined per de la Cruz & Zorc Vol. 1 pagka-"},
     {"id": "w329", "akeanon": "insakto", "category": "Adjective (adj)", "area": "all", "gloss": "just right, exact, perfect", "verified": false, "source": "Idle-talk review 2026-11-18; line from user, gloss to confirm"},
-    {"id": "w330", "akeanon": "noh", "category": "", "area": "all", "gloss": "right?, isn't it? (asking agreement)", "verified": false, "source": "Idle-talk review 2026-11-18; line from user, gloss to confirm"},
+    {"id": "w330", "akeanon": "noh", "category": "Particle (part)", "area": "all", "gloss": "right?, isn't it? (asking agreement)", "verified": false, "source": "Idle-talk review 2026-11-18; line from user, gloss to confirm"},
     {"id": "w331", "akeanon": "magtikang-tikang", "category": "Verb (v)", "area": "all", "gloss": "to take a stroll, walk around (mag- + tikang, repeated)", "verified": false, "source": "Idle-talk review 2026-11-18; line from user; mag- joined per the Ch2 spelling rule"},
     {"id": "w332", "akeanon": "mauli", "category": "Verb (v)", "area": "all", "gloss": "to go home (ma- + uli)", "verified": true, "source": "Idle-talk review 2026-11-18; de la Cruz & Zorc Vol. 1: \"Mos, mauli eon kita\"; verified by user (as Mosyon, mauli eon kita)"},
     {"id": "w333", "akeanon": "ginahaboe", "category": "Verb (v)", "area": "all", "gloss": "being woven (gina- + haboe)", "verified": true, "source": "Idle-talk review 2026-11-18; user said gina haboe; gina- joined per de la Cruz & Zorc Vol. 1 (ginabakae, ginabasa)"},
     {"id": "w334", "akeanon": "maghaboe", "category": "Verb (v)", "area": "all", "gloss": "to weave (mag- + haboe)", "verified": false, "source": "Idle-talk review 2026-11-18; line from user; mag- joined per the Ch2 spelling rule"},
     {"id": "w335", "akeanon": "piso", "category": "Noun (n)", "area": "chapter2", "gloss": "peso (money)", "verified": true, "source": "Economy line review 2026-11-18; user: one peso is just piso; other prices number + -ng/nga + piso (Limang piso), above 10 digits + pisos"},
     {"id": "w336", "akeanon": "atras", "category": "Verb (v)", "area": "all", "gloss": "step back, go back", "verified": true, "source": "Directions review 2026-11-18; user: atras can mean step back (used instead of balik for 'go back that way')"},
-    {"id": "w337", "akeanon": "tapos", "category": "", "area": "all", "gloss": "then, after that", "verified": true, "source": "Grammar notes, Giving directions (confirmed); directions review 2026-11-18"},
+    {"id": "w337", "akeanon": "tapos", "category": "Conjunction (conj.)", "area": "all", "gloss": "then, after that", "verified": true, "source": "Grammar notes, Giving directions (confirmed); directions review 2026-11-18"},
     {"id": "w339", "akeanon": "bakhawan", "category": "Noun (n)", "area": "chapter4", "gloss": "mangrove", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w340", "akeanon": "ma-amat", "category": "Verb (v)", "area": "chapter4", "gloss": "to get going, set off", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
-    {"id": "w341", "akeanon": "bangod", "category": "", "area": "chapter4", "gloss": "because", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
+    {"id": "w341", "akeanon": "bangod", "category": "Conjunction (conj.)", "area": "chapter4", "gloss": "because", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w342", "akeanon": "gintanom", "category": "Verb (v)", "area": "chapter4", "gloss": "planted (gin- + tanom)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
-    {"id": "w343", "akeanon": "tagsa-tagsa", "category": "", "area": "chapter4", "gloss": "one by one", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
+    {"id": "w343", "akeanon": "tagsa-tagsa", "category": "Adverb (adv.)", "area": "chapter4", "gloss": "one by one", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w344", "akeanon": "naila", "category": "Verb (v)", "area": "chapter4", "gloss": "wanted, liked to", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w345", "akeanon": "magbulig", "category": "Verb (v)", "area": "chapter4", "gloss": "to help", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w346", "akeanon": "magkantiguhan", "category": "Verb (v)", "area": "chapter4", "gloss": "to try (something out)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w347", "akeanon": "pagtuon", "category": "Noun (n)", "area": "chapter4", "gloss": "learning", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
-    {"id": "w348", "practice": false, "akeanon": "haron ahh", "category": "", "area": "chapter4", "gloss": "there we go!", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
+    {"id": "w348", "practice": false, "akeanon": "haron ahh", "category": "Interjection (intj)", "area": "chapter4", "gloss": "there we go!", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w349", "akeanon": "bunit", "category": "Noun (n)", "area": "chapter4", "gloss": "fish hook", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w350", "akeanon": "paon", "category": "Noun (n)", "area": "chapter4", "gloss": "bait", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
-    {"id": "w351", "practice": false, "akeanon": "ha", "category": "", "area": "chapter4", "gloss": "okay? (softening particle)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
+    {"id": "w351", "practice": false, "akeanon": "ha", "category": "Particle (part)", "area": "chapter4", "gloss": "okay? (softening particle)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w352", "akeanon": "ibalik", "category": "Verb (v)", "area": "chapter4", "gloss": "to put back, return", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
-    {"id": "w353", "akeanon": "naton", "category": "", "area": "chapter4", "gloss": "us, our (incl.)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
-    {"id": "w354", "akeanon": "sigeha", "category": "", "area": "chapter4", "gloss": "keep at it, go on", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
+    {"id": "w353", "akeanon": "naton", "category": "Pronoun (pro)", "area": "chapter4", "gloss": "us, our (incl.)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
+    {"id": "w354", "akeanon": "sigeha", "category": "Interjection (intj)", "area": "chapter4", "gloss": "keep at it, go on", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w355", "akeanon": "alimango", "category": "Noun (n)", "area": "chapter4", "gloss": "mud crab", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w356", "akeanon": "pamunit", "category": "Verb (v)", "area": "chapter4", "gloss": "to fish (with hook and line)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w357", "akeanon": "itanom", "category": "Verb (v)", "area": "chapter4", "gloss": "plant (it)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
-    {"id": "w358", "akeanon": "di magbuhay", "category": "", "area": "chapter4", "gloss": "before long", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
+    {"id": "w358", "akeanon": "di magbuhay", "category": "Phrase", "area": "chapter4", "gloss": "before long", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w359", "akeanon": "mataas", "category": "Adjective (adj)", "area": "chapter4", "gloss": "tall, high", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
-    {"id": "w360", "akeanon": "kimo", "category": "", "area": "chapter4", "gloss": "you (after sa, mas …)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
+    {"id": "w360", "akeanon": "kimo", "category": "Pronoun (pro)", "area": "chapter4", "gloss": "you (after sa, mas …)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w361", "akeanon": "magtatap", "category": "Verb (v)", "area": "chapter4", "gloss": "to take care of, look after", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w362", "akeanon": "pagbisita", "category": "Noun (n)", "area": "chapter4", "gloss": "visit, visiting", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
-    {"id": "w363", "akeanon": "makarang", "category": "", "area": "chapter4", "gloss": "this (time), today with adlaw", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
+    {"id": "w363", "akeanon": "makarang", "category": "Demonstrative (dem)", "area": "chapter4", "gloss": "this (time), today with adlaw", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w364", "akeanon": "haeambaeun", "category": "Noun (n)", "area": "chapter4", "gloss": "words, language", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w365", "akeanon": "nay", "category": "Noun (n)", "area": "chapter4", "gloss": "mom (short for nanay)", "verified": false, "source": "Ch4 storyboard review 2026-11-18; line confirmed by user, gloss from the line's translation"},
     {"id": "w366", "akeanon": "bastos", "category": "Noun (n)", "area": "chapter3", "gloss": "coarse piña fiber, scraped off the leaf first", "verified": false, "source": "Culture lines review 2026-11-20; craft sense from UNESCO ICH 01564 coverage (Inquirer, Philstar). Zorc dictionary has bastos only as 'crude, rude' (Sp)"},
