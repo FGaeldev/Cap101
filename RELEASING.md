@@ -44,6 +44,31 @@ code = MAJOR * 10000 + MINOR * 100 + PATCH
    ```
    Tag is `v` + the version name. Drop `--prerelease` from `1.0.0`.
 
+## Presentation demo build
+
+A second export preset, **AkeanQuest Demo**, builds the final-defense demo
+(`scripts/util/demo.gd`). Its feature tag is `demo` (or `-- --demo` on desktop).
+It's the same game with these differences:
+
+- Its own Android package (`…demo`, app name "AkeanQuest Demo"), so it installs
+  beside the full game and never touches its saves.
+- Three prepared saves (`demo/saves/save_1..3.dat`: Chapters 2, 3 and 4, slot 3 at
+  the Kalibo Public Market) are copied into the slots on first launch.
+- Pause menu → Demo shortcuts: Vocabulary quiz, Habi-Habi round, Restore demo saves.
+- An NPC's Review is always the vocabulary quiz; dev mode is off and its switch hidden.
+
+```bash
+godot --headless --path . --export-debug "AkeanQuest Demo" ../AkeanQuest-Demo.apk
+```
+
+Publish it as a **pre-release that is not Latest** (tag `v<version>-demo`, asset
+`AkeanQuest-Demo.apk`), on both repos. The public download page serves the latest
+non-prerelease `AkeanQuest.apk`, so the full game's download stays as it is.
+The saves are made from end-of-segment auto-player saves (autoplay `--mode=segment`
+3 and 4, each with its own `--save-dir`) by
+`.claude/skills/playtest/scripts/build_demo_saves.gd -- --src=<dir with seg_3/ seg_4/>`;
+rebuild them when the save format or story changes.
+
 ## Signing
 
 Builds up to `0.3.0-alpha` are signed with this PC's debug keystore

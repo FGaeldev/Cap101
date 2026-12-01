@@ -13,10 +13,12 @@ const MAIN = "res://scenes/Game.tscn"
 ## New-game name prompt; hands off to MAIN once a name is confirmed.
 const NAME_ENTRY = "res://scenes/ui/name_entry.tscn"
 const InstructionsPanel := preload("res://scripts/ui/instructions_panel.gd")
+const Demo := preload("res://scripts/util/demo.gd")
 
 func _ready() -> void:
 	_apply_bg()
 	_apply_style()
+	Demo.install_on_first_launch()  # demo build: the prepared saves
 	_check_save()
 	_add_version_label()
 	# Android closed the game while it was in the background (GameState resume
