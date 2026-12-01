@@ -55,10 +55,10 @@ It's the same game with these differences:
 - Three prepared saves (`demo/saves/save_1..3.dat`: Chapters 2, 3 and 4, slot 3 at
   the Kalibo Public Market) are copied into the slots on first launch.
 - Pause menu → Demo shortcuts: Vocabulary quiz, Habi-Habi round, Restore demo saves.
-- An NPC's Review is always the vocabulary quiz.
-- Dev mode is available as in the full game (off on install, switch in Settings),
-  for panel requests outside the run sheet. Dev warps save over the slot in play,
-  so use Restore demo saves afterwards. (v1.1.15-demo hid it; v1.1.15-demo2 on.)
+- Nothing else differs: NPC Review and dev mode (off on install, switch in
+  Settings) work as in the full game. Dev warps save over the slot in play, so
+  use Restore demo saves afterwards. (v1.1.15-demo also forced Review to the quiz
+  and hid dev mode; demo2 brought dev mode back; demo3 brought Review back.)
 
 ```bash
 godot --headless --path . --export-debug "AkeanQuest Demo" ../AkeanQuest-Demo.apk
