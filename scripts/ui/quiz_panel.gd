@@ -467,9 +467,11 @@ func _on_option_pressed(option_idx: int, btn: Button) -> void:
 		_correct_count += 1
 		_feedback_label.text = "Insakto"
 		_feedback_label.add_theme_color_override("font_color", Accessibility.success_color())
+		UIFx.correct(btn if btn != null else _feedback_label)
 	else:
 		_feedback_label.text = "Time's up" if timed_out else "Not quite"
 		_feedback_label.add_theme_color_override("font_color", Accessibility.error_color())
+		UIFx.wrong(btn if btn != null else _feedback_label)
 	if is_color_question:
 		_reveal_color_options(options, q["answer"])
 	else:

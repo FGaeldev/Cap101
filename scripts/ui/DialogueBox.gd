@@ -40,7 +40,7 @@ func _ready() -> void:
 func _apply_style() -> void:
 	# DialogueRoot paints the background; keep this panel transparent.
 	$".".add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	speaker_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
+	UIThemeApplier.style_speaker_label(speaker_label)
 	text_label.add_theme_color_override("default_color", UIThemeApplier.TEXT_DEFAULT)
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# Hidden (not yet typed) chars must still be shaped, else wrapped height

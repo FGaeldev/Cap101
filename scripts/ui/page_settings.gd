@@ -24,14 +24,20 @@ func _ready() -> void:
 	for lbl in [master_volume_label, music_label, sfx_label, ui_scale_label, color_blind_label, dev_mode_label]:
 		lbl.add_theme_color_override("font_color", UIThemeApplier.TEXT_DEFAULT)
 		lbl.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_M)
+	# Section heading: display face, so it doesn't read as one more setting.
 	accessibility_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
 	accessibility_label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_XL)
+	UIThemeApplier.apply_display_font(accessibility_label)
+	# Each switch on its label's row (it sat alone on the next row, far right).
+	_pair_with_label(color_blind_label, color_blind_toggle)
+	_pair_with_label(dev_mode_label, dev_mode_toggle)
+	dev_mode_label.get_parent().visible = GameState.dev_tools_allowed()
 	color_blind_hint.add_theme_color_override("font_color", UIThemeApplier.TEXT_DISABLED)
 	color_blind_hint.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_XS)
 	color_blind_toggle.toggled.connect(Accessibility.set_color_blind)
 	# Subtitle under "UI Scale" (was a tutorial pop-up that covered this page).
 	var scale_hint := Label.new()
-	scale_hint.text = "Makes the screen bigger or smaller."
+	scale_hint.text = "Makes text and buttons bigger or smaller. Full-screen menus stop at 2x."
 	scale_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	scale_hint.add_theme_color_override("font_color", UIThemeApplier.TEXT_DISABLED)
 	scale_hint.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_XS)
@@ -150,6 +156,17 @@ func _build_movement_row() -> void:
 	rows.move_child(label, at)
 	rows.add_child(_movement_row)
 	rows.move_child(_movement_row, at + 1)
+
+## Moves `label` and `toggle` into one row: label on the left, switch on the right.
+func _pair_with_label(label: Label, toggle: CheckButton) -> void:
+	var rows: Node = label.get_parent()
+	var row := HBoxContainer.new()
+	rows.add_child(row)
+	rows.move_child(row, label.get_index())
+	label.reparent(row)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	toggle.reparent(row)
 
 ## A bus's volume as the sliders' 0-100.
 func _bus_percent(bus_name: String) -> float:

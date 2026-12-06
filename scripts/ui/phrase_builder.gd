@@ -153,11 +153,11 @@ func _build_layout() -> void:
 	_feedback_label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_S)
 	actions.add_child(_feedback_label)
 
-	_clear_btn = _make_button("Clear", "secondary")
+	_clear_btn = _make_action_button("Clear", "secondary")
 	_clear_btn.pressed.connect(_on_clear_pressed)
 	actions.add_child(_clear_btn)
 
-	_check_btn = _make_button("Check", "confirm")
+	_check_btn = _make_action_button("Check", "confirm")
 	_check_btn.pressed.connect(_on_check_pressed)
 	actions.add_child(_check_btn)
 
@@ -167,6 +167,13 @@ func _make_button(label: String, variant: String) -> Button:
 	btn.custom_minimum_size = Vector2(0, 16)
 	UIThemeApplier.apply_button_theme(btn, variant)
 	btn.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_S)
+	return btn
+
+## Clear / Check: bigger than the word tiles so they read as the actions.
+func _make_action_button(label: String, variant: String) -> Button:
+	var btn := Button.new()
+	btn.text = label
+	UIThemeApplier.apply_action_button(btn, variant)
 	return btn
 
 ## Outline-only box. Derived from existing palette constants -- no new color.
@@ -250,6 +257,10 @@ func _on_check_pressed() -> void:
 		"font_color",
 		UIThemeApplier.COLOR_SUCCESS if passed else UIThemeApplier.COLOR_ERROR
 	)
+	if passed:
+		UIFx.correct(_feedback_label)
+	else:
+		UIFx.wrong(_feedback_label)
 	_refresh()  # disables everything while locked
 
 	await get_tree().create_timer(FEEDBACK_HOLD).timeout

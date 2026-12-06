@@ -182,7 +182,10 @@ func _build_layout() -> void:
 	hbox.add_theme_constant_override("separation", 8)
 	add_child(hbox)
 
+	# Takes half the width and centers the grid in it (G1 UI pass: the grid
+	# hugged the left edge with the right half of the panel empty).
 	var grid_holder := CenterContainer.new()
+	grid_holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hbox.add_child(grid_holder)
 	_grid = Grid.new()
 	_grid.panel = self
@@ -303,6 +306,7 @@ func _check_selection() -> void:
 
 func _on_word_found(entry: Dictionary) -> void:
 	entry["found"] = true
+	UIFx.correct.call_deferred(entry["label"])
 	GameState.adjust_mastery(entry["id"], 1)
 	for cell in _selection:
 		_found_cells[cell] = true

@@ -240,6 +240,7 @@ func _submit() -> void:
 	else:
 		_feedback.text = "%s isn't it. Try again." % word.capitalize()
 		_feedback.add_theme_color_override("font_color", _bad_text())
+		UIFx.wrong(_feedback)
 		_flash_path(BAD_FILL)
 		var session := _session
 		await get_tree().create_timer(0.35).timeout
@@ -257,9 +258,10 @@ func _woven() -> void:
 	_score += points
 	_score_label.text = "Score %d" % _score
 	GameState.adjust_mastery(_target, 1)
-	AudioManager.play_sfx("advance")
 	_feedback.text = "Mayad!  +%d" % points
 	_feedback.add_theme_color_override("font_color", _ok_text())
+	UIFx.correct(_feedback)
+	UIFx.bump(_score_label)
 	_add_row(_colors[_target], false)
 	_flash_path(OK_FILL)
 	await get_tree().create_timer(ROW_HOLD).timeout
@@ -692,7 +694,6 @@ func _label(font_size: int, color: Color) -> Label:
 func _button(text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	UIThemeApplier.apply_button_theme(b, "primary")
-	b.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_S)
+	UIThemeApplier.apply_action_button(b)
 	b.pressed.connect(cb)
 	return b

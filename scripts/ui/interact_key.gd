@@ -6,8 +6,8 @@
 extends RefCounted
 
 ## Palette taken from Dpad.png.
-const FACE := Color("bd9568")
-const INK := Color("493333")
+const FACE := Color("DCCBA4")
+const INK := Color("241C17")
 const SHADE := Color("7a5e52")
 const BASE := Color("472e37")
 const KEY := 24

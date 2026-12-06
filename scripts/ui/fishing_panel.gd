@@ -251,6 +251,7 @@ func _on_fish_tapped(f: Fish) -> void:
 		f.catch()
 		_feedback.text = "Insakto! " + pair
 		_feedback.add_theme_color_override("font_color", Accessibility.success_color())
+		UIFx.correct(_feedback)
 		_refresh_hud()
 		await get_tree().create_timer(NEXT_DELAY).timeout
 	else:
@@ -263,6 +264,7 @@ func _on_fish_tapped(f: Fish) -> void:
 				other.highlight(Accessibility.success_color())
 		_feedback.text = "Not quite. It's " + pair
 		_feedback.add_theme_color_override("font_color", Accessibility.error_color())
+		UIFx.wrong(_feedback)
 		_refresh_hud()
 		await get_tree().create_timer(WRONG_SHOW).timeout
 	if session == _session and _running:

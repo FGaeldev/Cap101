@@ -75,6 +75,8 @@ const ICON_LOCATION := 16
 const ICON_SEARCH := 17
 const ICON_ACHIEVEMENTS := 18
 const ICON_DEV := 19
+## Question mark (G1 UI pass; Help used the search icon).
+const ICON_HELP := 20
 const ICON_PREV := ICON_BACK
 
 ## Icon tints. Icons are drawn white, so these are the colors they show as.
@@ -82,7 +84,12 @@ const ICON_COLOR := UIThemeApplier.TEXT_DEFAULT
 const ICON_COLOR_DISABLED := Color(UIThemeApplier.TEXT_DEFAULT, 0.35)
 const ICON_COLOR_DONE := UIThemeApplier.COLOR_SUCCESS
 ## Unlocked achievements: a deep gold that still reads on the tan cards.
-const ICON_COLOR_GOLD := Color("b8861b")
+const ICON_COLOR_GOLD := Color("C98A12")
+
+## Aklan motif strip (G1 style A): a banig / pina weave in gold, red and ivory,
+## drawn under panel titles.
+const WEAVE_BAND := preload("res://assets/ui/aklan/band.png")
+const WEAVE_BAND_HEIGHT := 6
 ## Clock sun and moon: warm amber and dusk indigo, dark enough to read on the tan header.
 const ICON_COLOR_DAY := Color("c8661a")
 const ICON_COLOR_NIGHT := Color("4a4878")
@@ -190,7 +197,7 @@ static func text_button(text: String, icon_ref: Variant = null, variant: String 
 	btn.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_M)
 	if icon_ref is int:
 		btn.icon = icon(icon_ref)
-		tint_button_icon(btn)
+		tint_button_icon(btn, UIThemeApplier.TEXT_ON_DANGER if variant == "danger" else ICON_COLOR)
 	elif icon_ref is Texture2D:
 		btn.icon = icon_ref
 	if btn.icon != null:
@@ -230,6 +237,29 @@ static func style_scrollbars(root: Node) -> void:
 		bar.add_theme_stylebox_override("grabber", grabber)
 		bar.add_theme_stylebox_override("grabber_highlight", grabber_lit)
 		bar.add_theme_stylebox_override("grabber_pressed", grabber_lit)
+
+## Dropdown (OptionButton) in the book style: book button for the closed
+## box, a parchment tile for the open list. G1 UI pass: it used Godot's
+## default dark grey look.
+static func style_dropdown(opt: OptionButton) -> void:
+	UIThemeApplier.apply_button_theme(opt, "secondary")
+	# The button tile is the page's own tan in the menus; the thin card frame
+	# keeps the closed box visible.
+	for state in ["normal", "hover", "focus"]:
+		opt.add_theme_stylebox_override(state, card_style(6))
+	opt.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_M)
+	opt.add_theme_constant_override("modulate_arrow", 1)  # arrow takes font_color
+	opt.add_theme_constant_override("arrow_margin", 6)
+	var popup: PopupMenu = opt.get_popup()
+	popup.add_theme_stylebox_override("panel", tile_style(TILE_WHOLE, 6))
+	var hover := StyleBoxFlat.new()
+	hover.bg_color = Color(UIThemeApplier.TEXT_DEFAULT, 0.15)
+	popup.add_theme_stylebox_override("hover", hover)
+	popup.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_M)
+	for c in ["font_color", "font_hover_color", "font_accelerator_color"]:
+		popup.add_theme_color_override(c, UIThemeApplier.TEXT_DEFAULT)
+	popup.add_theme_constant_override("v_separation", 8)
+	style_scrollbars(popup)
 
 ## Option button (radio) with chips.png: normal frame, selected frame when on.
 static func style_chip(btn: Button) -> void:
@@ -288,3 +318,14 @@ static func _sheet_style(sheet: Texture2D, region: Rect2, x_margin: int, y_margi
 	sb.content_margin_top = y_margin
 	sb.content_margin_bottom = y_margin
 	return sb
+
+## A tiled strip of the Aklan weave, full width, for under a title.
+static func weave_band() -> TextureRect:
+	var band := TextureRect.new()
+	band.texture = WEAVE_BAND
+	band.stretch_mode = TextureRect.STRETCH_TILE
+	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	band.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	band.custom_minimum_size.y = WEAVE_BAND_HEIGHT
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return band

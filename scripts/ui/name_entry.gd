@@ -59,11 +59,13 @@ func _build_ui() -> void:
 	title.size_flags_vertical = Control.SIZE_SHRINK_END
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", UIThemeApplier.TEXT_DEFAULT)
+	title.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_XL)
+	UIThemeApplier.apply_display_font(title)
 	banner.add_child(title)
 
 	var spread := HBoxContainer.new()
 	spread.anchor_left = 0.02
-	spread.anchor_top = 0.22
+	spread.anchor_top = 0.14  # just under the banner (was 0.22: an empty band)
 	spread.anchor_right = 0.98
 	spread.anchor_bottom = 0.95
 	spread.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -103,7 +105,8 @@ func _build_right_page(page: Panel) -> void:
 	_name_field = LineEdit.new()
 	_name_field.max_length = TextUtil.MAX_NAME_LENGTH
 	_name_field.placeholder_text = "Your name"
-	_name_field.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Left aligned: centered, the caret sat in the middle of the placeholder.
+	_name_field.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var field_style := _make_style(FIELD_TEX, FIELD_SLICE_MARGIN, FIELD_SLICE_MARGIN, FIELD_SLICE_MARGIN, FIELD_SLICE_MARGIN)
 	field_style.content_margin_left = 6
 	field_style.content_margin_right = 6

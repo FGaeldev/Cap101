@@ -210,6 +210,8 @@ func _on_card_pressed(idx: int) -> void:
 	_mistakes += 1
 	_flash(a["btn"], UIThemeApplier.COLOR_ERROR)
 	_flash(b["btn"], UIThemeApplier.COLOR_ERROR)
+	UIFx.wrong(a["btn"])
+	UIFx.wrong(b["btn"], false)
 	_refresh_status()
 	if _mistakes > _max_mistakes:
 		_end_game(false)
@@ -259,6 +261,7 @@ func _mark_matched(idx: int) -> void:
 	card["matched"] = true
 	card["btn"].disabled = true
 	_flash(card["btn"], UIThemeApplier.COLOR_SUCCESS)
+	UIFx.correct(card["btn"])
 
 ## Tint only, never swap the button texture (same approach as puzzle_panel).
 func _flash(btn: Button, color: Color) -> void:

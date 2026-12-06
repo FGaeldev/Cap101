@@ -13,7 +13,7 @@ const SECTION := "accessibility"
 const KEY_COLOR_BLIND := "color_blind"
 
 ## Akeanon words in dialogue. Both read clearly on the parchment dialogue box.
-const AKEANON_COLOR := Color("b0123b")
+const AKEANON_COLOR := Color("C8102E")  # Aklan flag red
 const AKEANON_COLOR_BLIND := Color("0b4fa8")
 ## Okabe-Ito pair, distinguishable with all common color vision deficiencies.
 const SUCCESS_COLOR_BLIND := Color("0072b2")

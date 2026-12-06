@@ -5,6 +5,7 @@ extends Control
 
 signal filters_changed(query: String, category: String)
 
+const MenuStyle := preload("res://scripts/ui/menus/menu_style.gd")
 const TEXT_FIELD := preload("res://assets/ui/book/text_field.png")
 const TEXTFIELD_SLICE_MARGIN := 3
 
@@ -15,6 +16,7 @@ var _progress_label: Label
 
 func _ready() -> void:
 	_style_search_box()
+	MenuStyle.style_dropdown(category_dropdown)
 	_populate_categories()
 	search_box.text_changed.connect(_on_filters_changed)
 	category_dropdown.item_selected.connect(func(_idx): _on_filters_changed(search_box.text))

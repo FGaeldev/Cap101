@@ -67,6 +67,7 @@ func _init(title: String, two_columns: bool = false) -> void:
 		var col := _add_column(self, MenuStyle.TILE_WHOLE)
 		col.add_child(header)
 		header.add_child(header_extra)
+		col.add_child(MenuStyle.weave_band())
 		content = _add_body(col)
 		return
 
@@ -76,11 +77,13 @@ func _init(title: String, two_columns: bool = false) -> void:
 	add_child(row)
 	var left_col := _add_column(row, MenuStyle.TILE_LEFT)
 	left_col.add_child(header)
+	left_col.add_child(MenuStyle.weave_band())
 	left = _add_body(left_col)
 	content = left
 	var right_col := _add_column(row, MenuStyle.TILE_RIGHT)
 	header_extra.custom_minimum_size.y = HEADER_HEIGHT
 	right_col.add_child(header_extra)
+	right_col.add_child(MenuStyle.weave_band())
 	right = _add_body(right_col)
 
 ## A tile filling its parent (one piece) or half the row (two columns).

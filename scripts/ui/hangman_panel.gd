@@ -22,6 +22,9 @@ const DEFAULT_MAX_MISSES: int = 4
 const END_HOLD: float = 2.0
 const FIGURE_WIDTH: float = 76.0
 const BLANK: String = "_"
+## The hidden word is what the player looks at, so it gets its own size,
+## above the UI scale's largest (G1 UI pass: the blanks were thin dashes).
+const WORD_FONT_SIZE: int = 30
 
 ## Draws the gallows and one more body part per miss.
 class Figure extends Control:
@@ -160,7 +163,9 @@ func _build_layout() -> void:
 	_word_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_word_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_word_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_word_label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_XL)
+	# Bold display face: the body face drew the blanks as thin dashes.
+	_word_label.add_theme_font_size_override("font_size", WORD_FONT_SIZE)
+	UIThemeApplier.apply_display_font(_word_label)
 	_word_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_DEFAULT)
 	vbox.add_child(_word_label)
 
@@ -191,6 +196,10 @@ func _guess(letter: String) -> void:
 		_misses += 1
 		_figure.misses = _misses
 	_refresh_word()
+	if hit:
+		UIFx.correct(_word_label)
+	else:
+		UIFx.wrong(_word_label)
 	if _misses >= _max_misses:
 		_end_game(false)
 	elif not _word_label.text.contains(BLANK):

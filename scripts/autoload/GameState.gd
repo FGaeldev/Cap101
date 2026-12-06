@@ -74,9 +74,17 @@ func _ready() -> void:
 	_init_save_slots()
 	var config := ConfigFile.new()
 	if config.load(DEV_SETTINGS_PATH) == OK:
-		dev_mode = bool(config.get_value(DEV_SETTINGS_SECTION, DEV_SETTINGS_KEY, false))
+		# A device that turned dev mode on in an older APK must not keep the
+		# Dev tab once the switch is gone (dev_tools_allowed).
+		dev_mode = dev_tools_allowed() and bool(config.get_value(DEV_SETTINGS_SECTION, DEV_SETTINGS_KEY, false))
 		dev_show_cards = bool(config.get_value(DEV_SETTINGS_SECTION, DEV_SHOW_CARDS_KEY, false))
 		dev_tier = int(config.get_value(DEV_SETTINGS_SECTION, DEV_TIER_KEY, 0))
+
+## The dev switch in Settings only exists when running from the Godot editor
+## (and the headless test runs, which use the editor binary). Exported APKs
+## don't show it (G1 UI pass: players saw "Dev: Chapter/Scene Skip Menu").
+static func dev_tools_allowed() -> bool:
+	return OS.has_feature("editor")
 
 ## Turns dev mode on/off and remembers it across restarts.
 func set_dev_mode(enabled: bool) -> void:
