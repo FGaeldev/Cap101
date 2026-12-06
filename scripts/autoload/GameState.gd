@@ -1,6 +1,8 @@
 # GameState.gd — Global game state, save/load, flags
 extends Node
 
+const Study := preload("res://scripts/util/study.gd")
+
 # --- Signals ---
 signal word_learned(word_id: String, akeanon: String, gloss: String)
 signal rapport_changed(npc_id: String, value: float)
@@ -252,6 +254,10 @@ var missed_lessons: Dictionary = {}
 var lesson_retake_date: int = 0
 ## "Go there yourself" goal (scripts/util/objective.gd): {label, level, target, until_level} or {}.
 var objective: Dictionary = {}
+## Pre/post test and results form (scripts/util/study.gd). Additive (v1.2).
+var study: Dictionary = {}
+## Seconds played, counted while the game runs unpaused (Game.gd). Additive (v1.2).
+var play_seconds: float = 0.0
 
 ## One newspaper puzzle per in-game day.
 func is_puzzle_solved_today() -> bool:
@@ -620,6 +626,7 @@ func reset_game_state() -> void:
 	missed_lessons = {}
 	lesson_retake_date = 0
 	objective = {}
+	Study.start_new_game()
 	# QuestManager is an autoload too; discard prior-run quest availability before rebuilding it.
 	QuestManager.active_quests.clear()
 	QuestManager.refresh_active_quests()
@@ -676,6 +683,8 @@ func save_game() -> bool:
 		"missed_lessons": missed_lessons,
 		"lesson_retake_date": lesson_retake_date,
 		"objective": objective,
+		"study": study,
+		"play_seconds": play_seconds,
 		# Which build wrote this save (project.godot version), for the slot
 		# picker and load-time migrations (_migrate_save).
 		"game_version": game_version(),
@@ -846,6 +855,8 @@ func load_game() -> bool:
 	missed_lessons = data.get("missed_lessons", {})  # additive field (v1.1.6), old saves -> {}
 	lesson_retake_date = int(data.get("lesson_retake_date", 0))  # additive field
 	objective = data.get("objective", {})  # additive field (v1.1.6)
+	study = data.get("study", {})  # additive field (v1.2)
+	play_seconds = float(data.get("play_seconds", 0.0))  # additive field (v1.2)
 	loaded_save_version = str(data.get("game_version", ""))  # additive field, old saves -> ""
 	_migrate_save(int(data.get("save_format", 0)))
 	# QuestManager built its active list at boot, before flags/exposures were

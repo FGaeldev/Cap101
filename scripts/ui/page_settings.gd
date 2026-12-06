@@ -1,6 +1,7 @@
 extends Control
 
 const InstructionsPanel := preload("res://scripts/ui/instructions_panel.gd")
+const SkillTestPanel := preload("res://scripts/ui/skill_test_panel.gd")
 
 @onready var master_volume_label: Label = $Scroll/VBoxContainer/MasterVolumeLabel
 @onready var volume_slider: HSlider = $Scroll/VBoxContainer/MasterVolumeSlider
@@ -16,6 +17,8 @@ const InstructionsPanel := preload("res://scripts/ui/instructions_panel.gd")
 @onready var color_blind_toggle: CheckButton = $Scroll/VBoxContainer/ColorBlindToggle
 ## The "Help" button (built in code, first row): opens the instructions.
 var instructions_btn: Button
+## "Akeanon test & results" (v1.2, G2): the pre/post test scores and Send results.
+var study_btn: Button
 @onready var dev_mode_label: Label = $Scroll/VBoxContainer/DevModeLabel
 @onready var dev_mode_toggle: CheckButton = $Scroll/VBoxContainer/DevModeToggle
 @onready var quit_btn: Button = $Scroll/VBoxContainer/QuitBtn
@@ -55,6 +58,7 @@ func _ready() -> void:
 	UIThemeApplier.apply_button_theme(quit_btn, "danger")
 	quit_btn.pressed.connect(func(): BookUI.confirm_exit_to_menu())
 	_build_instructions_button()
+	_build_study_button()
 
 
 ## BookUI pages are instantiated once and toggled via .visible on every
@@ -83,6 +87,8 @@ func refresh() -> void:
 	quit_btn.visible = not BookUI.is_main_menu_context() and not BookUI.separate_menus
 	# separated menus: Help is on the pause menu (and the main menu has its own).
 	instructions_btn.visible = not BookUI.separate_menus
+	# Needs a loaded game: hidden on the main menu.
+	study_btn.visible = not BookUI.is_main_menu_context()
 
 func _on_volume_changed(value: float) -> void:
 	AudioManager.set_master_volume(value / 100.0)
@@ -109,6 +115,19 @@ func _build_instructions_button() -> void:
 	var rows: Node = quit_btn.get_parent()
 	rows.add_child(btn)
 	rows.move_child(btn, 0)
+
+## Right under Help (or first, when Help is on the pause menu).
+func _build_study_button() -> void:
+	study_btn = Button.new()
+	study_btn.text = "Akeanon test & results"
+	UIThemeApplier.apply_button_theme(study_btn, "primary")
+	study_btn.pressed.connect(func():
+		AudioManager.play_sfx("menu_click")
+		SkillTestPanel.open(get_tree(), "results")
+	)
+	var rows: Node = quit_btn.get_parent()
+	rows.add_child(study_btn)
+	rows.move_child(study_btn, instructions_btn.get_index() + 1)
 
 ## One radio button per UIScale option. Applies on press.
 func _build_ui_scale_row() -> void:

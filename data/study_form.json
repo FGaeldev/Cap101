@@ -1,0 +1,15 @@
+{
+	"_note": "Google Form the results go to (G2). Paste the JSON the Apps Script logs (Files/Cap101/docs/final-update/G2_create_form.gs) over this file. While url is empty the game still shows the results and the player code, and says the form isn't set up.",
+	"url": "",
+	"fields": {
+		"code": "",
+		"version": "",
+		"pre_score": "",
+		"post_score": "",
+		"pre_answers": "",
+		"post_answers": "",
+		"story_minutes": "",
+		"play_minutes": "",
+		"words": ""
+	}
+}
