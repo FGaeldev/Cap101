@@ -12,6 +12,8 @@
 # Bad data never softlocks: reports and resolves as a pass.
 extends PanelContainer
 
+const PowerUpBar := preload("res://scripts/ui/power_up_bar.gd")
+
 ## Emitted once, after the end-of-game feedback hold.
 signal resolved(passed: bool)
 
@@ -75,6 +77,7 @@ var _guesses_label: Label
 var _word_label: Label
 var _figure: Figure
 var _keyboard: LetterKeyboard
+var _power_ups: Control
 
 func _ready() -> void:
 	# Same footprint as DialogueRoot / phrase_builder (bottom 45% of viewport).
@@ -114,6 +117,7 @@ func open(line: Dictionary) -> void:
 	_clue_label.text = "Clue: %s" % WordBank.get_word(_word_id).get("gloss", "")
 	_clue_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
 	_refresh_word()
+	_power_ups.reset()
 	_locked = false
 	visible = true
 
@@ -157,7 +161,13 @@ func _build_layout() -> void:
 	_guesses_label = Label.new()
 	_guesses_label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_XS)
 	_guesses_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_DISABLED)
-	vbox.add_child(_guesses_label)
+	# Power-ups (G3) share the guesses row, on the right.
+	var guesses_row := HBoxContainer.new()
+	vbox.add_child(guesses_row)
+	_guesses_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	guesses_row.add_child(_guesses_label)
+	_power_ups = PowerUpBar.new([PowerUpBar.LETTER, PowerUpBar.HEART], _use_power_up)
+	guesses_row.add_child(_power_ups)
 
 	_word_label = Label.new()
 	_word_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -204,6 +214,30 @@ func _guess(letter: String) -> void:
 		_end_game(false)
 	elif not _word_label.text.contains(BLANK):
 		_end_game(true)
+
+## Reveal a letter guesses one hidden letter for the player; Extra heart allows
+## one more miss. False (nothing spent) once the game is over.
+func _use_power_up(id: String) -> bool:
+	if _locked or not visible:
+		return false
+	if id == PowerUpBar.LETTER:
+		var hidden: Array = []
+		for letter in _letters:
+			if not _guessed.has(letter) and not hidden.has(letter):
+				hidden.append(letter)
+		# Not the last letter: that would just win the game for them.
+		if hidden.size() < 2:
+			return false
+		_guess(hidden.pick_random())
+		return true
+	if id == PowerUpBar.HEART:
+		_max_misses += 1
+		_figure.max_misses = _max_misses
+		_figure.misses = _misses
+		_refresh_word()
+		UIFx.bump(_guesses_label)
+		return true
+	return false
 
 func _end_game(passed: bool) -> void:
 	_locked = true

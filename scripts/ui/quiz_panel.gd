@@ -48,6 +48,12 @@
 # Instantiated lazily by DialogueUI.show_quiz() as sibling of DialogueRoot.
 extends PanelContainer
 
+const PowerUpBar := preload("res://scripts/ui/power_up_bar.gd")
+## How many wrong options 50:50 takes away (fewer if that would leave none).
+const FIFTY_REMOVES: int = 2
+## Faded look of an option 50:50 took away.
+const REMOVED_ALPHA: float = 0.25
+
 ## Emitted once after the last question's feedback hold.
 signal resolved(passed: bool)
 
@@ -105,6 +111,7 @@ var _prompt_swatch: PanelContainer
 var _prompt_swatch_label: Label
 var _choice_grid: GridContainer
 var _feedback_label: Label
+var _power_ups: Control
 
 func _ready() -> void:
 	# Same footprint as DialogueRoot / phrase_builder (bottom 45% of viewport).
@@ -135,6 +142,7 @@ func open(line: Dictionary) -> void:
 	_seconds_per_question = maxf(float(line.get("seconds_per_question", 0.0)), 0.0)
 	_timer_bar.visible = _seconds_per_question > 0.0
 	_questions = _build_questions(line)
+	_power_ups.reset()
 
 	if _questions.is_empty():
 		push_error("QuizPanel: no usable questions built from line, auto-passing.")
@@ -315,7 +323,17 @@ func _build_layout() -> void:
 	_progress_label = Label.new()
 	_progress_label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_S)
 	_progress_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_DISABLED)
-	vbox.add_child(_progress_label)
+	# Power-ups (G3) share the progress row, on the right.
+	var progress_row := HBoxContainer.new()
+	vbox.add_child(progress_row)
+	_progress_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	progress_row.add_child(_progress_label)
+	_power_ups = PowerUpBar.new([PowerUpBar.FIFTY, PowerUpBar.FRIEND], _use_power_up)
+	progress_row.add_child(_power_ups)
+	# Room for the "?" help button pinned to the panel's top-right corner.
+	var help_gap := Control.new()
+	help_gap.custom_minimum_size.x = 28
+	progress_row.add_child(help_gap)
 
 	# Time left on this question (timed quizzes only): drains left to right.
 	_timer_bar = ProgressBar.new()
@@ -440,6 +458,39 @@ func _reveal_color_options(options: Array, answer: String) -> void:
 		btn.text = options[i]["akeanon"]
 		if options[i]["id"] != answer:
 			btn.modulate.a = WRONG_SWATCH_ALPHA
+
+## A power-up on the current question. False (nothing spent) if it can't help.
+func _use_power_up(id: String) -> bool:
+	if _locked or not visible or _index >= _questions.size():
+		return false
+	var q: Dictionary = _questions[_index]
+	var options: Array = q["options"]
+	if id == PowerUpBar.FIFTY:
+		var wrong: Array = []
+		for i in range(options.size()):
+			var btn: Button = _choice_grid.get_child(i)
+			if options[i]["id"] != q["answer"] and not btn.disabled:
+				wrong.append(i)
+		wrong.shuffle()
+		# Always leave one wrong answer: 50:50 never gives the answer away.
+		var remove: int = mini(FIFTY_REMOVES, wrong.size() - 1)
+		if remove <= 0:
+			return false
+		for i in wrong.slice(0, remove):
+			var btn: Button = _choice_grid.get_child(i)
+			btn.disabled = true
+			btn.modulate.a = REMOVED_ALPHA
+		return true
+	if id == PowerUpBar.FRIEND:
+		for i in range(options.size()):
+			if options[i]["id"] == q["answer"]:
+				var btn: Button = _choice_grid.get_child(i)
+				var shown: String = str(options[i].get("akeanon", options[i]["text"])) 						if not str(options[i].get("color", "")).is_empty() else str(options[i]["text"])
+				_feedback_label.text = "Rose: \"I think it's %s.\"" % shown
+				_feedback_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
+				UIFx.bump(btn, 1.12)
+				return true
+	return false
 
 ## Timed quizzes: the bar drains; at zero the question counts as missed.
 func _process(delta: float) -> void:

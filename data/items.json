@@ -1,5 +1,5 @@
 {
-	"_NOTE": "Items for the peso economy (docs/ECONOMY_PLAN.md). kind 'good' = can be bought, used in quests, sold later; kind 'keepsake' = story gifts, shown in Achievements > Collections, never sellable. name is the English shown beside the Akeanon word (from data/word_bank.json via akeanon_word_id). Prices are starting values, tune later.",
+	"_NOTE": "Items for the peso economy (docs/ECONOMY_PLAN.md). kind 'good' = can be bought, used in quests, sold later; kind 'keepsake' = story gifts, shown in Achievements > Collections, never sellable; kind 'powerup' = mini-game hints sold on the menu's Store page (scripts/ui/menus/store_panel.gd), used up one at a time, at most one of each per game. name is the English shown beside the Akeanon word (from data/word_bank.json via akeanon_word_id). Prices are starting values, tune later.",
 	"items": {
 		"bugas": {"name": "Uncooked rice", "akeanon_word_id": "w291", "kind": "good", "base_price": 54, "sellable": true},
 		"uga": {"name": "Dried fish", "akeanon_word_id": "w249", "kind": "good", "base_price": 6, "sellable": true},
@@ -17,7 +17,11 @@
 		"litter": {"name": "Piece of litter", "akeanon_word_id": "", "kind": "good", "base_price": 0, "sellable": false},
 		"plaza_litter": {"name": "Piece of litter", "akeanon_word_id": "", "kind": "good", "base_price": 0, "sellable": false},
 		"taho": {"name": "Taho (cup)", "akeanon_word_id": "", "kind": "good", "base_price": 10, "sellable": false},
-		"round_fruits": {"name": "Twelve round fruits (bag)", "akeanon_word_id": "", "kind": "good", "base_price": 60, "sellable": false}
+		"round_fruits": {"name": "Twelve round fruits (bag)", "akeanon_word_id": "", "kind": "good", "base_price": 60, "sellable": false},
+		"pu_fifty": {"name": "50:50", "akeanon_word_id": "", "kind": "powerup", "base_price": 10, "sellable": false, "description": "Quiz: takes away two wrong answers."},
+		"pu_friend": {"name": "Ask a friend", "akeanon_word_id": "", "kind": "powerup", "base_price": 8, "sellable": false, "description": "Quiz: Rose points to the answer she thinks is right."},
+		"pu_letter": {"name": "Reveal a letter", "akeanon_word_id": "", "kind": "powerup", "base_price": 6, "sellable": false, "description": "Hangman, crossword, word search: shows one letter."},
+		"pu_heart": {"name": "Extra heart", "akeanon_word_id": "", "kind": "powerup", "base_price": 10, "sellable": false, "description": "Hangman, memory match: one more miss allowed."}
 	},
 	"shops": {
 		"pedring": {
@@ -40,6 +44,11 @@
 			"vendor": "Taho Vendor",
 			"area": "aklan_home",
 			"stock": ["taho"]
+		},
+		"powerups": {
+			"vendor": "Store",
+			"area": "",
+			"stock": ["pu_fifty", "pu_friend", "pu_letter", "pu_heart"]
 		}
 	}
 }

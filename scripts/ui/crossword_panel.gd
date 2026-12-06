@@ -18,6 +18,8 @@
 extends PanelContainer
 
 ## Emitted once: true when solved, false when quit.
+const PowerUpBar := preload("res://scripts/ui/power_up_bar.gd")
+
 signal resolved(passed: bool)
 
 const MAX_COLS: int = 13
@@ -73,6 +75,7 @@ var _grid: Grid
 var _clue_label: Label
 var _clue_list: VBoxContainer
 var _keyboard: LetterKeyboard
+var _power_ups: Control
 
 func _ready() -> void:
 	anchor_right = 1.0
@@ -100,6 +103,7 @@ func open(line: Dictionary) -> void:
 	_select(0, _placements[0]["cell"])
 	if _is_filled(_placements[0]):
 		_select_next_open()
+	_power_ups.reset()
 	_locked = false
 	visible = true
 
@@ -211,6 +215,8 @@ func _build_layout() -> void:
 	title.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_M)
 	title.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
 	header.add_child(title)
+	_power_ups = PowerUpBar.new([PowerUpBar.LETTER], _use_power_up)
+	header.add_child(_power_ups)
 	header.add_child(HelpButton.new("crossword"))
 	var quit := _make_header_button("Quit", 48)
 	quit.pressed.connect(_quit)
@@ -412,6 +418,22 @@ func _end_game() -> void:
 	if session != _session:
 		return
 	_emit_resolved(true)
+
+## Reveal a letter: fills the first empty or wrong cell of the selected word
+## (or of the next unfinished one). False (nothing spent) if all are right.
+func _use_power_up(id: String) -> bool:
+	if id != PowerUpBar.LETTER or _locked or not visible:
+		return false
+	var order: Array = range(_placements.size())
+	if _selected >= 0:
+		order = order.slice(_selected) + order.slice(0, _selected)
+	for i in order:
+		for cell in _word_cells(_placements[i]):
+			if _typed.get(cell, "") != _answers[cell]:
+				_select(i, cell)
+				_type_letter(_answers[cell])
+				return true
+	return false
 
 func _quit() -> void:
 	if not visible:
