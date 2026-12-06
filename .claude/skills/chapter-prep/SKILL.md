@@ -8,7 +8,7 @@ description: Prepares one Cap101 (BueotHambaeon / AkeanQuest) chapter for implem
 Run it with a chapter number: `/chapter-prep 4`. If no number is given, ask which chapter.
 
 The output for chapter N:
-1. `docs/CHAPTER<N>_PLAN.md`: what exists, what's missing, decisions, build order.
+1. `../Files/Cap101/docs/CHAPTER<N>_PLAN.md`: what exists, what's missing, decisions, build order.
 2. A Claude Doc, **"Chapter N: <title> (Director's Storyboard)"**: shot-by-shot scenes with staging and every line.
 3. Corrected Akeanon in that storyboard, after a one-line-at-a-time review with the user.
 4. New rules added to the shared **Akeanon Grammar Notes** doc.
@@ -21,10 +21,10 @@ This skill prepares only. It doesn't edit game files, JSON, scenes or the word b
 | What | Where |
 |---|---|
 | Chapter list, titles, availability | `data/chapters.json` |
-| Story target per chapter (build sheet, flags, quests, vocab ids) | `docs/STORY_ROADMAP.md` §6.N, §7.2, §8 |
+| Story target per chapter (build sheet, flags, quests, vocab ids) | `../Files/Cap101/docs/STORY_ROADMAP.md` §6.N, §7.2, §8 |
 | Chapter dialogue | `data/dialogue/chapter<N>.json` |
 | Word bank (255 entries, almost all `verified: false`) | `data/word_bank.json` |
-| Ch3 example of the finished output | `docs/CHAPTER3_PLAN.md` and the Ch3 storyboard https://claude.ai/artifact/VAVt1rJ2hKsuPTY2m1Fa2G |
+| Ch3 example of the finished output | `../Files/Cap101/docs/CHAPTER3_PLAN.md` and the Ch3 storyboard https://claude.ai/artifact/VAVt1rJ2hKsuPTY2m1Fa2G |
 | **Akeanon Grammar Notes** (shared, keep adding to it, never recreate) | https://claude.ai/artifact/4QkkDRJfzEFGQnfCGb9o67, doc id `1b9c7b46-b8a2-4ca9-89fa-0b3f5332c220` |
 | Bug tracker (check for open bugs in this chapter's areas) | https://claude.ai/artifact/GS3YRzbQVMUXG9vRtGSZkS |
 | Aklanon grammar, de la Cruz & Zorc 1968 | `C:/Users/ACER/Desktop/Francis/Files/dokumen.pub_a-study-of-the-aklanon-dialect-volume-one-grammar.pdf` |
@@ -39,7 +39,7 @@ Before any Claude Doc call, load the `anthropic-skills:docs` skill and follow th
 
 ## Step 1: Plan from the real state
 
-1. Read `docs/STORY_ROADMAP.md` §6.N (build sheet), the chapter's §2.3 content defects, §7.2 vocab ids and §8 flags/quests.
+1. Read `../Files/Cap101/docs/STORY_ROADMAP.md` §6.N (build sheet), the chapter's §2.3 content defects, §7.2 vocab ids and §8 flags/quests.
 2. Check what's actually in the repo; the roadmap is older than the code:
    - dialogue: `print_chapter.js N` (routers, speakers, `\` markers, translations, `rapport_delta`, flags, minigame lines)
    - levels: `scenes/world/**` (built scenes, their `SceneMarkers`, warps and `required_flag`s), `data/map_data/level_areas.json`
@@ -50,7 +50,7 @@ Before any Claude Doc call, load the `anthropic-skills:docs` skill and follow th
    - quests in `data/quest_data.json`, keepsakes via `RewardManager`
    - tooling: `CHAPTERS` in `.claude/skills/playtest/scripts/autoplay.gd`, flag lists and dev warps in `scripts/ui/page_dev.gd`
    - open tracker bugs that touch this chapter's levels
-3. Write `docs/CHAPTER<N>_PLAN.md` in the shape of `docs/CHAPTER3_PLAN.md`: a "Where it stands" table; 3–5 decisions to make first, each with a recommendation; a build order where each step leaves the game playable; a flags list; "Done when".
+3. Write `../Files/Cap101/docs/CHAPTER<N>_PLAN.md` in the shape of `../Files/Cap101/docs/CHAPTER3_PLAN.md`: a "Where it stands" table; 3–5 decisions to make first, each with a recommendation; a build order where each step leaves the game playable; a flags list; "Done when".
 4. Ask the decisions with AskUserQuestion, recommendation first, then carry the answers into the storyboard.
 
 ## Step 2: Director's storyboard (Claude Doc)
@@ -100,7 +100,7 @@ In chat:
 - what's still open
 - links to the storyboard and the grammar notes
 
-Save a snapshot of the storyboard to `docs/CHAPTER<N>_STORYBOARD.md` (see `docs/CHAPTER3_STORYBOARD.md`), with a header line linking the live doc and naming the export date and doc revision. The docs `export` tool returns the markdown only as base64 inside the tool result and doesn't save it to disk, so write the file from the doc's content rather than retyping the base64.
+Save a snapshot of the storyboard to `../Files/Cap101/docs/CHAPTER<N>_STORYBOARD.md` (see `../Files/Cap101/docs/CHAPTER3_STORYBOARD.md`), with a header line linking the live doc and naming the export date and doc revision. The docs `export` tool returns the markdown only as base64 inside the tool result and doesn't save it to disk, so write the file from the doc's content rather than retyping the base64.
 
 Then offer to implement the plan's first step.
 

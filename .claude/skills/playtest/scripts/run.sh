@@ -63,7 +63,7 @@ trap cleanup EXIT
 cd "$PROJECT" || exit 1
 
 echo "== static check"
-timeout -k 5 300 "$GODOT" --path . --script "$SKILL_DIR/validate.gd" -- --out="$OUT" \
+timeout -k 5 300 "$GODOT" --path . --audio-driver Dummy --script "$SKILL_DIR/validate.gd" -- --out="$OUT" \
 	--save-dir="$SAVE_ROOT/static/" > "$OUT/validate.log" 2>&1
 echo "validate exit $?"
 
@@ -78,7 +78,7 @@ if [ "$MODE" = "full" ] || [ "$MODE" = "chapter" ]; then
 	ARGS+=("${EXTRA[@]}")
 	HARD_LIMIT=$(( ${PLAYTEST_BUDGET:-1800} + 120 ))
 	echo "== autoplay (${ARGS[*]})"
-	timeout -k 5 "$HARD_LIMIT" "$GODOT" --path . --script "$SKILL_DIR/autoplay.gd" -- "${ARGS[@]}" \
+	timeout -k 5 "$HARD_LIMIT" "$GODOT" --path . --audio-driver Dummy --script "$SKILL_DIR/autoplay.gd" -- "${ARGS[@]}" \
 		> "$OUT/godot.log" 2>&1
 	echo "autoplay exit $?"
 fi
@@ -97,7 +97,7 @@ if [ "$MODE" = "parallel" ]; then
 		echo "   start segment $seg ($(date +%H:%M:%S))"
 		(
 			s0=$(date +%s)
-			timeout -k 5 "$HARD_LIMIT" "$GODOT" --path . --script "$SKILL_DIR/autoplay.gd" -- \
+			timeout -k 5 "$HARD_LIMIT" "$GODOT" --path . --audio-driver Dummy --script "$SKILL_DIR/autoplay.gd" -- \
 				--out="$SEG_OUT" --mode=segment --segment="$seg" --budget="$BUDGET" \
 				--save-dir="$SAVE_ROOT/seg_$seg/" "${EXTRA[@]}" > "$SEG_OUT/godot.log" 2>&1
 			echo "   segment $seg done: exit $?, $(( $(date +%s) - s0 ))s"
