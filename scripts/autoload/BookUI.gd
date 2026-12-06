@@ -237,6 +237,7 @@ func _register_tab(tab_id: String, button: Button, title: String) -> void:
 	button.add_theme_stylebox_override("pressed", style)
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	call_deferred("_set_pivot_bottom_left", button)
+	button.set_meta(UIFx.NO_FX, true)  # tabs have their own hover scale
 	button.mouse_entered.connect(func(): _animate_tab(tab_id, TAB_HOVER_SCALE))
 	button.mouse_exited.connect(func(): _animate_tab(tab_id, TAB_HOVER_SCALE if tab_id == _current_tab else 1.0))
 	button.pressed.connect(func(): switch_tab(tab_id))
@@ -336,6 +337,7 @@ func open(tab_id: String = "settings", force_book: bool = false) -> void:
 	# Pausing mid-warp or mid-walk can strand what's waiting on the fade or the walk.
 	if MapManager.is_transitioning:
 		return
+	UIScale.panel_opening()
 	visible = true
 	get_tree().paused = true
 	# The HUD's Map button pulses until the map is first looked at (hud.gd).
@@ -359,6 +361,7 @@ func open_dictionary_entry(word_id: String) -> void:
 	if MapManager.is_transitioning:
 		return
 	if separate_menus:
+		UIScale.panel_opening()
 		visible = true
 		get_tree().paused = true
 		root.visible = false

@@ -45,6 +45,9 @@ const CELL_H := 24
 # 5 rows of purely cosmetic variation.
 const VARIANT_ROW_START := 0
 const NUM_VARIANT_ROWS  := 4
+## Flag-red row for "danger" buttons (Exit, Delete). Its text is ivory.
+const DANGER_ROW := 4
+const TEXT_ON_DANGER := Color("F4ECD8")
 
 # Column index (0-based) per state
 const COL_DEFAULT  := 0
@@ -61,14 +64,16 @@ const SLICE_MARGIN := 3
 # read clearly against the book/parchment panel bg, not reused from the
 # legacy tropical palette (#2d9a5a/#8b2e2e) that puzzle_panel.gd still
 # hardcodes — that's a separate migration, tracked, not done here.)
-const TEXT_DEFAULT  := Color("4C2020")  # inky, default label color
-const TEXT_EMPHASIS := Color("39290F")  # book-cover red, pops against tan buttons
+# G1 Aklan palette (style A): soot text, flag-red emphasis, mangrove/flag-red
+# feedback, on pina-ivory panels and Aklan-gold buttons (colors live in the art).
+const TEXT_DEFAULT  := Color("241C17")  # Ati-Atihan soot, default label color
+const TEXT_EMPHASIS := Color("8E0B20")  # deep flag red: speaker names, titles, wallet
 const TEXT_DISABLED := Color("332B24")  # muted tan-gray, low contrast on purpose
 ## Opacity of a disabled button's tile and text.
 const DISABLED_ALPHA: float = 0.45
-const COLOR_SUCCESS := Color("50ac61ff")  # correct-answer feedback, challenge/puzzle panels
-const COLOR_ERROR   := Color("ab3838ff")  # wrong-answer feedback, challenge/puzzle panels
-const COLOR_POINTER := Color("f2c14e")  # tutorial arrow, visible on both the world and the Book
+const COLOR_SUCCESS := Color("2E7D4F")  # correct-answer feedback, challenge/puzzle panels
+const COLOR_ERROR   := Color("C8102E")  # wrong-answer feedback, challenge/puzzle panels
+const COLOR_POINTER := Color("FFBB34")  # tutorial arrow, visible on both the world and the Book
 
 # Font size scale
 const FONT_SIZE_HERO    := 38  # full-screen display text — main menu title only
@@ -103,6 +108,26 @@ const ICON_VARIANT_ROWS := {
 func apply_display_font(control: Control) -> void:
 	control.add_theme_font_override("font", FONT_DISPLAY)
 
+## Speaker name above a dialogue line or NPC menu. G1 UI pass: the bold
+## display face, so the name no longer reads as the first line of text
+## (TEXT_EMPHASIS alone is too close to TEXT_DEFAULT to tell apart).
+func style_speaker_label(label: Label) -> void:
+	label.add_theme_color_override("font_color", TEXT_EMPHASIS)
+	label.add_theme_font_override("font", FONT_DISPLAY)
+
+## Smallest size of a panel's main action (Check, Weave, Clear, ...), so it is
+## an easy tap on a phone: 22 px is ~66 physical px at the native 2x scale.
+const ACTION_BUTTON_MIN := Vector2(72, 22)
+
+## A panel's main action button: book button theme, body size text, and at
+## least ACTION_BUTTON_MIN.
+func apply_action_button(btn: Button, variant: String = "primary") -> void:
+	apply_button_theme(btn, variant)
+	btn.add_theme_font_size_override("font_size", FONT_SIZE_M)
+	btn.custom_minimum_size = Vector2(
+			maxf(btn.custom_minimum_size.x, ACTION_BUTTON_MIN.x),
+			maxf(btn.custom_minimum_size.y, ACTION_BUTTON_MIN.y))
+
 
 ## chops 1 cell out of a sprite sheet + wraps as nine-slice. used by both
 ## button sheet + icon sheet, only the atlas/cell-size/margin numbers differ.
@@ -124,7 +149,8 @@ func _make_style(row: int, col: int) -> StyleBoxTexture:
 ## keeps the same look for its lifetime unless apply_button_theme() is
 ## called on it again (e.g. from a refresh()).
 func apply_button_theme(btn: Button, _variant: String) -> void:
-	var row: int = VARIANT_ROW_START + randi() % NUM_VARIANT_ROWS
+	var danger: bool = _variant == "danger"
+	var row: int = DANGER_ROW if danger else VARIANT_ROW_START + randi() % NUM_VARIANT_ROWS
 
 	btn.add_theme_stylebox_override("normal",   _make_style(row, COL_DEFAULT))
 	btn.add_theme_stylebox_override("hover",    _make_style(row, COL_HOVER))
@@ -137,16 +163,13 @@ func apply_button_theme(btn: Button, _variant: String) -> void:
 	btn.add_theme_stylebox_override("focus",    _make_style(row, COL_FOCUSED))
 
 	# Text colors: default everywhere, gold on press (per spec), faded disabled
-	btn.add_theme_color_override("font_color", TEXT_DEFAULT)
-	btn.add_theme_color_override("font_hover_color", TEXT_DEFAULT)
-	btn.add_theme_color_override("font_pressed_color", TEXT_DISABLED)
+	var ink: Color = TEXT_ON_DANGER if danger else TEXT_DEFAULT
+	btn.add_theme_color_override("font_color", ink)
+	btn.add_theme_color_override("font_hover_color", ink)
+	btn.add_theme_color_override("font_pressed_color", ink if danger else TEXT_DISABLED)
 	btn.add_theme_color_override("font_disabled_color", Color(TEXT_DEFAULT, DISABLED_ALPHA))
-	btn.add_theme_color_override("font_focus_color", TEXT_DEFAULT)
-	
-	if _variant == "danger":
-		btn.modulate = Color(1.3, 0.75, 0.75)
-	else:
-		btn.modulate = Color.WHITE
+	btn.add_theme_color_override("font_focus_color", ink)
+	btn.modulate = Color.WHITE
 
 ## Builds one StyleBoxTexture for a given row/col cell of the sheet.
 func _make_icon_style(row: int, col: int) -> StyleBoxTexture:

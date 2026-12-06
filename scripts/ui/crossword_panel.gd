@@ -406,6 +406,7 @@ func _end_game() -> void:
 	_refresh_checks()
 	_clue_label.text = "Insakto! Crossword complete."
 	_clue_label.add_theme_color_override("font_color", UIThemeApplier.COLOR_SUCCESS)
+	UIFx.correct(_clue_label)
 	var session: int = _session
 	await get_tree().create_timer(END_HOLD).timeout
 	if session != _session:

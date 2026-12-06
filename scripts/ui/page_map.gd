@@ -43,6 +43,9 @@ const LABEL_OUTLINE := Color8(228, 182, 128)
 ## Shorter names for the map labels where neighbours sit close; the travel
 ## popup still shows the full display_name.
 const SHORT_LABELS := {"cathedral": "Cathedral", "souvenir": "Souvenirs", "bakhawan_ecopark": "Bakhawan"}
+## Markers whose name goes above the icon (and "You are here" below), because
+## the name below ran into a neighbour's: Souvenirs into Cathedral (G1 UI pass).
+const NAME_ABOVE := ["souvenir"]
 
 @onready var map_bg: TextureRect = $MapBG
 @onready var markers_root: Control = $Markers
@@ -185,16 +188,19 @@ func _wire_markers() -> void:
 		_apply_icon(btn, region_id)
 		btn.tooltip_text = region.get("display_name", region_id)
 		# Names on the map itself: tooltips need hover, which touch doesn't have.
-		_add_marker_label(btn, str(SHORT_LABELS.get(region_id, region.get("display_name", region_id))), false)
-		_here_labels[region_id] = _add_marker_label(btn, "You are here", true)
+		var name_above: bool = NAME_ABOVE.has(region_id)
+		var name_label := _add_marker_label(btn, str(SHORT_LABELS.get(region_id, region.get("display_name", region_id))), name_above)
+		name_label.visible = true
+		var here := _add_marker_label(btn, "You are here", not name_above)
+		here.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
+		_here_labels[region_id] = here
 		btn.pressed.connect(_on_marker_pressed.bind(region_id))
 		_marker_buttons[region_id] = btn
 
 ## A small label centred under (or, for "You are here", over) a marker. Child of
 ## the button so it pans with it; ignores the mouse so the tap still reaches it.
 func _add_marker_label(btn: Button, text: String, above: bool) -> Label:
-	var l := MenuStyle.label(text, UIThemeApplier.FONT_SIZE_XS,
-			UIThemeApplier.TEXT_EMPHASIS if above else UIThemeApplier.TEXT_DEFAULT)
+	var l := MenuStyle.label(text, UIThemeApplier.FONT_SIZE_XS)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_color_override("font_outline_color", LABEL_OUTLINE)
@@ -205,7 +211,7 @@ func _add_marker_label(btn: Button, text: String, above: bool) -> Label:
 	l.anchor_bottom = l.anchor_top
 	l.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	l.grow_vertical = Control.GROW_DIRECTION_BEGIN if above else Control.GROW_DIRECTION_END
-	l.visible = not above
+	l.visible = false  # callers show it: names always, "You are here" for the current area
 	btn.add_child(l)
 	return l
 
@@ -229,6 +235,7 @@ func _apply_icon(btn: Button, region_id: String) -> void:
 	btn.offset_right = btn.offset_left + size.x
 	btn.offset_bottom = btn.offset_top + size.y
 	btn.flat = true
+	btn.set_meta(UIFx.NO_FX, true)  # the icon has its own hover/press scale
 	var empty := StyleBoxEmpty.new()
 	for state in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
 		btn.add_theme_stylebox_override(state, empty)

@@ -21,6 +21,8 @@ const SFX_LIBRARY := {
 	"quest_complete":  "res://assets/audio/sfx/quest_complete.wav",
 	"menu_click":      "res://assets/audio/sfx/menu_click.wav",
 	"plane_flyby":     "res://assets/audio/sfx/plane_flyby.wav",
+	"correct":         "res://assets/audio/sfx/correct.wav",
+	"wrong":           "res://assets/audio/sfx/wrong.wav",
 }
 
 const BGM_LIBRARY := {

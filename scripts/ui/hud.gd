@@ -148,7 +148,7 @@ func _ready() -> void:
 	GameState.word_learned.connect(_on_word_learned)
 	AchievementManager.achievement_unlocked.connect(_on_achievement_unlocked)
 	RewardManager.popup_queued.connect(_on_reward_popup)
-	GameState.pesos_changed.connect(func(_total, _delta): _refresh_wallet())
+	GameState.pesos_changed.connect(_on_pesos_changed)
 	_apply_style()
 	_refresh_tier()
 	_build_wallet()
@@ -365,6 +365,7 @@ func _on_quest_completed(quest_id: String) -> void:
 	var q: Dictionary = QuestManager.quests.get(quest_id, {})
 	if q.get("show_popup", true):
 		push_toast("Quest Complete", QuestManager.get_title(quest_id))
+		UIFx.confetti(get_viewport().get_visible_rect().size * Vector2(0.5, 0.3))
 
 ## Main panel = first active "main" quest in quest_data.json order (the
 ## current story objective). Every other active quest, then each active world
@@ -580,6 +581,7 @@ func _show_toast(entry: Dictionary) -> void:
 	body.custom_minimum_size.x = _get_toast_width()
 	panel.modulate.a = 0.0
 	toasts.add_child(panel)
+	UIFx.bump.call_deferred(panel, 1.08)  # small bounce as it arrives
 
 	var tween := create_tween()
 	tween.tween_property(panel, "modulate:a", 1.0, TOAST_FADE)
@@ -890,6 +892,14 @@ func _wallet_shown() -> bool:
 func _refresh_wallet() -> void:
 	if _wallet_label != null:
 		_wallet_label.text = "₱%d" % GameState.pesos
+
+## Coins roll from the old total to the new one and the chip pops (G1 UI pass).
+func _on_pesos_changed(total: int, delta: int) -> void:
+	_refresh_wallet()
+	if _wallet_label == null or delta == 0 or not _wallet_panel.is_visible_in_tree():
+		return
+	UIFx.count_up(_wallet_label, total - delta, total, "₱%d")
+	UIFx.bump(_wallet_panel, 1.12)
 
 ## RewardManager's popup queue: HUD is its display. Pesos show as a "+₱N"
 ## toast; the other reward kinds have no display yet and are just drained.

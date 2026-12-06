@@ -47,8 +47,9 @@ const TAB_TO_PANEL := {
 ## Size of the book's map spread; page_map.tscn's markers are placed in pixels for it.
 const MAP_SIZE := Vector2(616, 289)
 const PAUSE_WIDTH := 190.0
-## Month grid in the one-piece Calendar: header, weekdays, 6 weeks, dev skip.
-const CALENDAR_GRID_SIZE := Vector2(340, 212)
+## Month grid in the one-piece Calendar: header, weekdays, 6 weeks. The dev
+## skip button (dev mode, a day tapped) may overlap the events heading.
+const CALENDAR_GRID_SIZE := Vector2(340, 186)  # was 212 (G1: empty band above the events)
 
 ## BookUI routes its exit-to-menu confirm through this while the menus show.
 var confirm_popup: ConfirmPopup
@@ -120,6 +121,7 @@ func _show(id: String) -> void:
 	_pause.visible = id == "pause"
 	for pid in _panels:
 		_panels[pid].visible = pid == id
+	UIFx.pop_in(_pause if id == "pause" else _panels[id])
 	if id == "pause":
 		_refresh_pause()
 	else:
@@ -158,6 +160,7 @@ func _build_pause() -> void:
 	UIThemeApplier.apply_display_font(title)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(title)
+	vbox.add_child(MenuStyle.weave_band())
 	vbox.add_child(_build_tier_card())
 
 	var continue_btn := MenuStyle.text_button("Continue", MenuStyle.ICON_CONTINUE)
@@ -173,7 +176,7 @@ func _build_pause() -> void:
 	var settings_btn := MenuStyle.text_button("Settings", MenuStyle.ICON_SETTINGS)
 	settings_btn.pressed.connect(_open_from_pause.bind("settings"))
 	vbox.add_child(settings_btn)
-	var help_btn := MenuStyle.text_button("Help", MenuStyle.ICON_SEARCH)
+	var help_btn := MenuStyle.text_button("Help", MenuStyle.ICON_HELP)
 	help_btn.pressed.connect(func():
 		AudioManager.play_sfx("menu_click")
 		InstructionsPanel.open(get_tree()))

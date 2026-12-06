@@ -29,6 +29,7 @@ func _ready() -> void:
 ## Call this to show the popup with custom message text.
 func open(text: String) -> void:
 	message_label.text = text
+	UIFx.pop_in(self)
 	show()
 
 func _on_confirm_pressed() -> void:

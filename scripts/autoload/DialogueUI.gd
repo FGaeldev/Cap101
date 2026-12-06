@@ -15,6 +15,7 @@ var _minigame_type: String = ""   # minigame_type of the live _minigame_box
 var _npc_menu: Control = null
 var _npc_menu_callback: Callable
 
+const MenuStyle := preload("res://scripts/ui/menus/menu_style.gd")
 const PHRASE_BUILDER_SCENE := preload("res://scenes/ui/phrase_builder.tscn")
 const QUIZ_PANEL_SCENE := preload("res://scenes/ui/quiz_panel.tscn")
 ## minigame_type -> panel script. Hardcoded (no dir scan: DirAccess is unreliable
@@ -171,40 +172,45 @@ func show_npc_interaction_menu(npc_display_name: String, callback: Callable, ext
 func _build_npc_interaction_menu() -> void:
 	_npc_menu.add_theme_constant_override("separation", 3)
 
-	# Same look as DialogueBox's speaker label: left aligned, emphasis color.
+	# Same look as DialogueBox's speaker label.
 	var title := Label.new()
 	title.name = "NpcName"
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
+	UIThemeApplier.style_speaker_label(title)
 	_npc_menu.add_child(title)
 
-	var extras := VBoxContainer.new()
+	# Extras (Pedring's "Buy") get their own row above the usual three.
+	var extras := HBoxContainer.new()
 	extras.name = "Extras"
-	extras.add_theme_constant_override("separation", 3)
+	extras.add_theme_constant_override("separation", 6)
 	_npc_menu.add_child(extras)
+
+	# G1 UI pass: one row of three centered buttons instead of three
+	# full-width rows with the text on the far left.
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 6)
+	_npc_menu.add_child(actions)
 
 	var talk_button := _make_npc_menu_button("Talk", "secondary")
 	talk_button.pressed.connect(_on_npc_interaction_choice.bind("talk"))
-	_npc_menu.add_child(talk_button)
+	actions.add_child(talk_button)
 
 	var review_button := _make_npc_menu_button("Review", "secondary")
 	review_button.pressed.connect(_on_npc_interaction_choice.bind("review"))
-	_npc_menu.add_child(review_button)
+	actions.add_child(review_button)
 
 	var goodbye_button := _make_npc_menu_button("Goodbye", "secondary")
 	goodbye_button.pressed.connect(_on_npc_interaction_choice.bind("goodbye"))
-	_npc_menu.add_child(goodbye_button)
+	actions.add_child(goodbye_button)
 	# Up beside the name, so it clears the Talk button below.
 	HelpButton.pin(_npc_menu, "npc_menu", Vector2(0, -9))
 
 
-## Button matching choice_box.gd rows: left aligned, wrapped, 24px min height.
+## Equal-width button for a row of the NPC menu: centered text, 24px min height.
 func _make_npc_menu_button(label: String, variant: String) -> Button:
 	var btn := Button.new()
 	btn.text = label
-	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	btn.custom_minimum_size = Vector2(0, 24.0)
 	UIThemeApplier.apply_button_theme(btn, variant)
 	btn.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_M)
@@ -261,7 +267,10 @@ func show_newspaper() -> void:
 	if _newspaper_box == null or not is_instance_valid(_newspaper_box):
 		_newspaper_box = NEWSPAPER_SCRIPT.new()
 		_root.get_parent().add_child(_newspaper_box)
+	UIScale.panel_opening()
 	_newspaper_box.open()
+	UIFx.pop_in(_newspaper_box)
+	MenuStyle.style_scrollbars(_newspaper_box)
 
 
 ## Opens the existing dynamic vocabulary quiz as a standalone review session.
@@ -313,6 +322,7 @@ func show_standalone_quiz(line: Dictionary, on_resolved: Callable) -> void:
 	_current_component = null
 	_quiz_box.resolved.connect(on_resolved, CONNECT_ONE_SHOT)
 	_quiz_box.open(line)
+	UIFx.pop_in(_quiz_box, Vector2(0.5, 1.0))
 
 
 func _on_review_quiz_resolved(passed: bool) -> void:
@@ -373,6 +383,7 @@ func show_phrase_builder(line: Dictionary, component) -> void:
 		component.resolve_phrase_builder(passed)
 	, CONNECT_ONE_SHOT)
 	_phrase_box.open(line)
+	UIFx.pop_in(_phrase_box, Vector2(0.5, 1.0))
 
 ## Shows the quiz panel for one "quiz" dialogue line. Lazy-instantiated as a
 ## sibling of DialogueRoot, same as phrase_builder. Result goes to the owning
@@ -395,6 +406,7 @@ func show_quiz(line: Dictionary, component) -> void:
 		component.resolve_quiz(passed)
 	, CONNECT_ONE_SHOT)
 	_quiz_box.open(line)
+	UIFx.pop_in(_quiz_box, Vector2(0.5, 1.0))
 
 ## Shows the minigame named by line["minigame_type"]. Lazy-instantiated as a
 ## sibling of DialogueRoot. Unknown type resolves as a pass so the story never
@@ -437,7 +449,12 @@ func _open_minigame(line: Dictionary, on_resolved: Callable) -> void:
 		_minigame_box.close()
 		on_resolved.call(passed)
 	, CONNECT_ONE_SHOT)
+	if FULLSCREEN_MINIGAMES.has(mg_type):
+		UIScale.panel_opening()
 	_minigame_box.open(line)
+	UIFx.pop_in(_minigame_box, Vector2(0.5, 0.5) if FULLSCREEN_MINIGAMES.has(mg_type) else Vector2(0.5, 1.0))
+	# G1 UI pass: lists inside mini-games (crossword clues) had Godot's grey bars.
+	MenuStyle.style_scrollbars(_minigame_box)
 
 func player_pressed_advance() -> void:
 	if _current_component:
@@ -450,6 +467,9 @@ func player_pressed_advance() -> void:
 const TOASTLESS_MINIGAMES: Array[String] = ["fishing", "plaza_directions"]
 
 func hides_toasts() -> bool:
+	# The newspaper's own "New Word" toast sat on its masthead (G1 UI pass).
+	if _newspaper_box != null and is_instance_valid(_newspaper_box) and _newspaper_box.visible:
+		return true
 	return is_fullscreen_active() and TOASTLESS_MINIGAMES.has(_minigame_type)
 
 func is_fullscreen_active() -> bool:
@@ -472,7 +492,7 @@ func is_active() -> bool:
 
 ## Rebuilds the NPC menu's extra action buttons (see show_npc_interaction_menu).
 func _set_npc_menu_extras(extras: Array) -> void:
-	var box := _npc_menu.get_node_or_null("Extras") as VBoxContainer
+	var box := _npc_menu.get_node_or_null("Extras") as BoxContainer
 	if box == null:
 		return
 	for child in box.get_children():

@@ -212,6 +212,7 @@ func _refresh_hint_button() -> void:
 
 func _show_correct_feedback(btn: Button) -> void:
 	_flash_btn(btn, UIThemeApplier.COLOR_SUCCESS)
+	UIFx.correct(btn)
 	_show_congrats_popup(CORRECT_TEXT)
 	for b in _choice_btns:
 		# Ignore taps rather than disable: a disabled button is drawn faded,
@@ -224,6 +225,7 @@ func _show_correct_feedback(btn: Button) -> void:
 ## from ChallengeManager.attempt()'s hint_on_wrong in MODE_CHALLENGE.
 func _show_wrong_feedback(btn: Button, hint_text: String) -> void:
 	_flash_btn(btn, UIThemeApplier.COLOR_ERROR)
+	UIFx.wrong(btn)
 	if not hint_text.is_empty():
 		hint_feedback_label.text = hint_text
 		hint_feedback_label.visible = true

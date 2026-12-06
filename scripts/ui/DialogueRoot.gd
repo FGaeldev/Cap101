@@ -35,6 +35,8 @@ func _let_taps_through(node: Control) -> void:
 			_let_taps_through(child)
 
 func show_box() -> void:
+	if not visible:
+		UIFx.pop_in(dialogue_panel, Vector2(0.5, 1.0))  # grows up from the bottom edge
 	visible = true
 	refresh_layout()
 

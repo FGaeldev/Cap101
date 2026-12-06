@@ -165,12 +165,15 @@ func open_pay(price: int, price_line: Dictionary, said: Dictionary = {}) -> void
 	actions.add_child(cancel)
 	_refresh_tray()
 	_refresh_wallet()
+	if not visible:
+		UIFx.pop_in(_panel)
 	visible = true
 
 func _on_coin(coin: int) -> void:
 	AudioManager.play_sfx("menu_click")
 	_tray += coin
 	_refresh_tray()
+	UIFx.bump(_tray_label, 1.1)
 
 func _refresh_tray() -> void:
 	_tray_label.text = "Giving: ₱%d" % _tray
@@ -180,7 +183,7 @@ func _refresh_tray() -> void:
 
 func _on_pay() -> void:
 	if _tray == _price and RewardManager.spend_pesos(_price):
-		AudioManager.play_sfx("menu_click")
+		UIFx.correct(_pay_button)
 		_end_pay(true)
 		return
 	# Wrong amount: coins come back, the price is repeated with its English.
@@ -192,6 +195,7 @@ func _on_pay() -> void:
 		_hint.text = "Not quite. %s = %s pesos, so ₱%d. Try again." % [said, gloss, _price]
 	_tray = 0
 	_refresh_tray()
+	UIFx.wrong(_panel)
 
 func _on_cancel_pay() -> void:
 	AudioManager.play_sfx("menu_click")
@@ -208,6 +212,8 @@ func _end_pay(paid: bool) -> void:
 func open_shop(shop_id: String) -> void:
 	_shop_id = shop_id
 	_show_stall(Economy.line("shop_greet"), "")
+	if not visible:
+		UIFx.pop_in(_panel)
 	visible = true
 
 func _show_stall(l: Dictionary, hint: String) -> void:
