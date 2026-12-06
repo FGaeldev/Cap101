@@ -163,3 +163,16 @@ func buy(item_id: String) -> bool:
 	GameState.add_item(item_id)
 	GameState.save_game()
 	return true
+
+## Buys one power-up on the menu's Store page: the store says the price, the
+## player counts it out (no spoken order: there's no vendor). True if bought.
+func buy_powerup(item_id: String) -> bool:
+	var price: int = int(get_item(item_id).get("base_price", 0))
+	if not await pay(price, "store_price"):
+		return false
+	GameState.add_item(item_id)
+	GameState.save_game()
+	return true
+
+func is_powerup(item_id: String) -> bool:
+	return str(get_item(item_id).get("kind", "")) == "powerup"

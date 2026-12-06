@@ -25,6 +25,8 @@
 extends PanelContainer
 
 ## Emitted once, after the end-of-game feedback hold.
+const PowerUpBar := preload("res://scripts/ui/power_up_bar.gd")
+
 signal resolved(passed: bool)
 
 ## Pair count when the line sets none.
@@ -54,6 +56,8 @@ var _locked: bool = true          # true while resolving a mismatch / closed
 var _session: int = 0             # bumped on open/close; stale timers bail
 
 var _status_label: Label
+var _power_ups: Control
+var _over: bool = false        # true once the game has ended
 var _card_grid: GridContainer
 
 func _ready() -> void:
@@ -92,6 +96,8 @@ func open(line: Dictionary) -> void:
 	# v1.1.6 difficulty: one miss per pair (was two). A line may allow fewer, not more.
 	_max_mistakes = mini(int(line.get("max_mistakes", _pair_total)), _pair_total)
 	_build_cards(pair_ids)
+	_over = false
+	_power_ups.reset()
 	_refresh_status("Match each word with its meaning")
 	_locked = false
 	visible = true
@@ -168,7 +174,13 @@ func _build_layout() -> void:
 	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status_label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_S)
 	_status_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
-	vbox.add_child(_status_label)
+	# Power-ups (G3) share the status row, on the right.
+	var status_row := HBoxContainer.new()
+	vbox.add_child(status_row)
+	_status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	status_row.add_child(_status_label)
+	_power_ups = PowerUpBar.new([PowerUpBar.HEART], _use_power_up)
+	status_row.add_child(_power_ups)
 
 	_card_grid = GridContainer.new()
 	_card_grid.add_theme_constant_override("h_separation", 3)
@@ -226,7 +238,17 @@ func _on_card_pressed(idx: int) -> void:
 	_flipped.clear()
 	_locked = false
 
+## Extra heart: one more miss allowed. False (nothing spent) once it's over.
+func _use_power_up(id: String) -> bool:
+	if id != PowerUpBar.HEART or _over or not visible:
+		return false
+	_max_mistakes += 1
+	_refresh_status()
+	UIFx.bump(_status_label)
+	return true
+
 func _end_game(passed: bool) -> void:
+	_over = true
 	_locked = true
 	if passed:
 		_status_label.text = "Insakto! All pairs matched."

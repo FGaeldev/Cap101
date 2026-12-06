@@ -22,6 +22,7 @@ const DevPanel := preload("res://scripts/ui/menus/dev_panel.gd")
 const DemoPanel := preload("res://scripts/ui/menus/demo_panel.gd")
 const Demo := preload("res://scripts/util/demo.gd")
 const LogPanel := preload("res://scripts/ui/menus/log_panel.gd")
+const StorePanel := preload("res://scripts/ui/menus/store_panel.gd")
 const ConfirmPopupScene := preload("res://scenes/ui/confirm_popup.tscn")
 const InstructionsPanel := preload("res://scripts/ui/instructions_panel.gd")
 
@@ -92,6 +93,8 @@ func open(tab: String) -> void:
 
 ## ui_cancel / Android back while open.
 func back() -> void:
+	if Economy.is_open():
+		return  # paying on the Store page: the exchange has its own Cancel
 	if confirm_popup.visible:
 		confirm_popup.hide()
 		return
@@ -170,9 +173,18 @@ func _build_pause() -> void:
 	var log_btn := MenuStyle.text_button("Conversation log", MenuStyle.ICON_DICTIONARY)
 	log_btn.pressed.connect(_open_from_pause.bind("log"))
 	vbox.add_child(log_btn)
+	# Achievements and the G3 hint store share a row, so the menu keeps its
+	# height (an extra row pushed Exit off a phone screen).
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	vbox.add_child(row)
 	var achievements_btn := MenuStyle.text_button("Achievements", MenuStyle.ICON_ACHIEVEMENTS)
 	achievements_btn.pressed.connect(_open_from_pause.bind("achievements"))
-	vbox.add_child(achievements_btn)
+	achievements_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(achievements_btn)
+	var store_btn := MenuStyle.text_button("Store", MenuStyle.ICON_ACTIVE)
+	store_btn.pressed.connect(_open_from_pause.bind("store"))
+	row.add_child(store_btn)
 	var settings_btn := MenuStyle.text_button("Settings", MenuStyle.ICON_SETTINGS)
 	settings_btn.pressed.connect(_open_from_pause.bind("settings"))
 	vbox.add_child(settings_btn)
@@ -237,6 +249,7 @@ func _build_panels() -> void:
 	_add_panel("quests", QuestsPanel.new())
 	_add_panel("achievements", AchievementsPanel.new())
 	_add_panel("log", LogPanel.new())
+	_add_panel("store", StorePanel.new())
 
 	var settings := MenuPanel.new("Settings")
 	_settings_page = PageSettingsScene.instantiate()

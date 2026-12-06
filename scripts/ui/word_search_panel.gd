@@ -16,6 +16,8 @@
 extends PanelContainer
 
 ## Emitted once: true when all words are found, false when quit.
+const PowerUpBar := preload("res://scripts/ui/power_up_bar.gd")
+
 signal resolved(passed: bool)
 
 const DEFAULT_WORD_COUNT: int = 5
@@ -28,6 +30,8 @@ const END_HOLD: float = 1.5
 const COLOR_CELL := Color("f4ecd8")
 const COLOR_SELECTED := Color("d9a441")
 const COLOR_LINE := Color("39290f")
+## First letter lit by the Reveal a letter power-up.
+const COLOR_HINT := Color("e6d28f")
 
 ## The letter grid. Draws from the panel's state, reports the drag. A Control
 ## keeps receiving mouse events until release, even past its edge; emulated
@@ -76,6 +80,8 @@ var _session: int = 0             # bumped on open/close; stale timers bail
 
 var _grid: Grid
 var _status_label: Label
+var _power_ups: Control
+var _hint_cells: Dictionary = {}  # cell -> true, lit by Reveal a letter
 var _word_list: VBoxContainer
 
 func _ready() -> void:
@@ -109,6 +115,8 @@ func open(line: Dictionary) -> void:
 	_dragging = false
 	_wrong_cells.clear()
 	_build_word_list(words)
+	_hint_cells.clear()
+	_power_ups.reset()
 	_status_label.text = "Drag across each word's letters."
 	_status_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_DEFAULT)
 	_grid.queue_redraw()
@@ -208,6 +216,8 @@ func _build_layout() -> void:
 	title.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_M)
 	title.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
 	top.add_child(title)
+	_power_ups = PowerUpBar.new([PowerUpBar.LETTER], _use_power_up)
+	top.add_child(_power_ups)
 	top.add_child(HelpButton.new("word_search"))
 	var quit := Button.new()
 	quit.text = "Quit"
@@ -248,6 +258,8 @@ func _cell_color(cell: Vector2i) -> Color:
 		return COLOR_SELECTED
 	if _found_cells.has(cell):
 		return UIThemeApplier.COLOR_SUCCESS
+	if _hint_cells.has(cell):
+		return COLOR_HINT
 	return COLOR_CELL
 
 func _on_drag_started(cell: Vector2i) -> void:
@@ -336,6 +348,43 @@ func _end_game() -> void:
 	if session != _session:
 		return
 	_emit_resolved(true)
+
+## Reveal a letter: lights the first letter of a word not found yet. False
+## (nothing spent) if every word is found or none can be located.
+func _use_power_up(id: String) -> bool:
+	if id != PowerUpBar.LETTER or _locked or not visible:
+		return false
+	for entry in _entries:
+		if entry["found"]:
+			continue
+		var start: Vector2i = _find_word_start(str(entry["letters"]))
+		if start.x < 0:
+			continue
+		_hint_cells[start] = true
+		_status_label.text = "%s starts at the lit letter." % entry["word"]
+		_status_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
+		_grid.queue_redraw()
+		return true
+	return false
+
+## Grid cell where `letters` starts, read in any of the 8 directions, or (-1, -1).
+func _find_word_start(letters: String) -> Vector2i:
+	for r in range(_grid_letters.size()):
+		for c in range(_grid_letters[r].size()):
+			for dx in [-1, 0, 1]:
+				for dy in [-1, 0, 1]:
+					if dx == 0 and dy == 0:
+						continue
+					var ok: bool = true
+					for i in range(letters.length()):
+						var x: int = c + dx * i
+						var y: int = r + dy * i
+						if y < 0 or y >= _grid_letters.size() or x < 0 or x >= _grid_letters[y].size() 								or str(_grid_letters[y][x]) != letters[i]:
+							ok = false
+							break
+					if ok:
+						return Vector2i(c, r)
+	return Vector2i(-1, -1)
 
 func _quit() -> void:
 	if not visible:

@@ -129,6 +129,8 @@ func open_pay(price: int, price_line: Dictionary, said: Dictionary = {}) -> void
 	_tray = 0
 	_paying = true
 	_price_line = price_line
+	# Over the menus (BookUI, layer 100) when paying from the Store page.
+	layer = 101 if BookUI.visible else 95
 	_clear_body()
 	_say(price_line, said)
 	if GameState.pesos < price:
