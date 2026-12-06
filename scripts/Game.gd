@@ -7,6 +7,8 @@ const KaliboGoals := preload("res://scripts/util/kalibo_goals.gd")
 const OpeningHours := preload("res://scripts/util/opening_hours.gd")
 const Objective := preload("res://scripts/util/objective.gd")
 const ObjectiveArrow := preload("res://scripts/ui/objective_arrow.gd")
+const Study := preload("res://scripts/util/study.gd")
+const SkillTestPanel := preload("res://scripts/ui/skill_test_panel.gd")
 
 # Game.gd
 ## Player is now a persistent sibling of LevelContainer (not baked into each
@@ -173,7 +175,10 @@ func _ready() -> void:
 
 
 ## Cutscenes can tween the zoom, which changes how much of the map fits on screen.
-func _process(_delta: float) -> void:
+## Also the play timer (study.gd): Game is paused with the menus, so it counts
+## active play only. One long frame (a hitch, waking the phone) counts as 1 s.
+func _process(delta: float) -> void:
+	GameState.play_seconds += minf(delta, 1.0)
 	if camera.zoom != _limits_zoom:
 		_update_camera_limits()
 
@@ -243,8 +248,12 @@ func _on_quest_completed(quest_id: String) -> void:
 ## "Tap the Map button" never shows while the HUD is hidden.
 func _on_flag_changed(flag_name: String, value: bool) -> void:
 	if flag_name == "chapter4_complete" and value:
+		Study.mark_story_finished()
 		while CutsceneManager.is_playing():
 			await CutsceneManager.cutscene_finished
+		# v1.2 (G2): the story is done, offer the after-story test first.
+		if is_inside_tree() and Study.offers_enabled() and Study.can_take_post():
+			await SkillTestPanel.open(get_tree(), "post").closed
 		if is_inside_tree():
 			TutorialManager.start("bakhawan_open")
 		return

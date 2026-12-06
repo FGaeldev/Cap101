@@ -1,0 +1,20 @@
+{
+	"_note": "Akeanon pre-test / post-test (G2). The same 15 items are asked before Chapter 1 and after Chapter 4, in a new order each time, with the choices shuffled. The first choice is the answer. Items must be checked by the domain expert before release (review sheet: Files/Cap101/docs/final-update/G2_test_items_review.md).",
+	"items": [
+		{"id": "t01", "chapter": 1, "word_id": "w206", "prompt": "What does \"saeamat\" mean?", "choices": ["thank you", "good morning", "goodbye", "you're welcome"]},
+		{"id": "t02", "chapter": 1, "word_id": "w081", "prompt": "What does \"huo\" mean?", "choices": ["yes", "no", "maybe", "okay"]},
+		{"id": "t03", "chapter": 1, "word_id": "w027", "prompt": "Which Akeanon word means \"house\"?", "choices": ["baeay", "tubi", "bugas", "simbahan"]},
+		{"id": "t04", "chapter": 1, "word_id": "w054", "prompt": "What does \"daywa\" mean?", "choices": ["two", "one", "three", "five"]},
+		{"id": "t05", "chapter": 2, "word_id": "w091", "prompt": "What does \"isda\" mean?", "choices": ["fish", "cooked rice", "water", "mud crab"]},
+		{"id": "t06", "chapter": 2, "word_id": "w233", "prompt": "Which Akeanon word means \"water\"?", "choices": ["tubi", "isda", "humay", "baeas"]},
+		{"id": "t07", "chapter": 2, "word_id": "w318", "prompt": "What does \"Domingo\" mean?", "choices": ["Sunday", "Monday", "Friday", "Saturday"]},
+		{"id": "t08", "chapter": 2, "word_id": "w368", "prompt": "At a market stall, what does \"tig pila?\" ask?", "choices": ["How much each?", "How many pieces?", "What is that?", "Where is it?"]},
+		{"id": "t09", "chapter": 3, "word_id": "w274", "prompt": "What does \"tuo\" mean when giving directions?", "choices": ["right", "left", "straight ahead", "go back"]},
+		{"id": "t10", "chapter": 3, "word_id": "w273", "prompt": "Which Akeanon word means \"to turn\"?", "choices": ["liko", "diretso", "panaw", "balik"]},
+		{"id": "t11", "chapter": 3, "word_id": "w267", "prompt": "What does \"hinayi\" mean?", "choices": ["slow down", "hurry up", "go straight", "come back"]},
+		{"id": "t12", "chapter": 3, "word_id": "w258", "prompt": "What does \"uwat kaso\" mean?", "choices": ["no problem", "thank you", "maybe", "it's broken"]},
+		{"id": "t13", "chapter": 4, "word_id": "w339", "prompt": "What is a \"bakhawan\"?", "choices": ["a mangrove", "a coconut tree", "a fishing boat", "a rice field"]},
+		{"id": "t14", "chapter": 4, "word_id": "w345", "prompt": "Which Akeanon word means \"to help\"?", "choices": ["magbulig", "magtatap", "ibalik", "pamunit"]},
+		{"id": "t15", "chapter": 4, "word_id": "w037", "prompt": "What does \"baybay\" mean?", "choices": ["shore", "storm", "sand", "soil"]}
+	]
+}

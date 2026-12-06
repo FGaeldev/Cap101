@@ -8,6 +8,8 @@ extends Control
 ## World entry scene (same target main_menu.gd uses for Continue).
 const WORLD_SCENE_PATH: String = "res://scenes/Game.tscn"
 const MENU_SCENE_PATH: String = "res://scenes/ui/MainMenu.tscn"
+const Study := preload("res://scripts/util/study.gd")
+const SkillTestPanel := preload("res://scripts/ui/skill_test_panel.gd")
 
 # Book chrome textures + nine-slice margins (UI_STYLE_GUIDE §6).
 const COVER_TEX := preload("res://assets/ui/book/cover.png")
@@ -179,6 +181,10 @@ func _on_confirm() -> void:
 	# Do not enter world unless fresh state successfully replaced the prior save.
 	if not GameState.save_game():
 		return
+	# v1.2 (G2): the Akeanon pre-test, once, before Chapter 1. Skippable.
+	if Study.offers_enabled():
+		_confirm_btn.disabled = true
+		await SkillTestPanel.open(get_tree(), "pre").closed
 	get_tree().change_scene_to_file(WORLD_SCENE_PATH)
 
 
