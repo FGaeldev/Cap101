@@ -53,6 +53,7 @@ func _ready() -> void:
 	volume_slider.value_changed.connect(_on_volume_changed)
 	music_slider.value_changed.connect(func(v: float): AudioManager.set_music_volume(v / 100.0))
 	sfx_slider.value_changed.connect(func(v: float): AudioManager.set_sfx_volume(v / 100.0))
+	_build_voice_row()
 	dev_mode_toggle.toggled.connect(_on_dev_mode_toggled)
 	_build_ui_scale_row()
 	UIThemeApplier.apply_button_theme(quit_btn, "danger")
@@ -186,6 +187,19 @@ func _pair_with_label(label: Label, toggle: CheckButton) -> void:
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	toggle.reparent(row)
+
+## "Voice" label + slider under Sound Effects, copied from the SFX row so it
+## matches without touching page_settings.tscn.
+func _build_voice_row() -> void:
+	var voice_label := sfx_label.duplicate() as Label
+	voice_label.name = "VoiceLabel"
+	voice_label.text = "Voice"
+	var voice_slider := sfx_slider.duplicate() as HSlider
+	voice_slider.name = "VoiceSlider"
+	sfx_slider.add_sibling(voice_label)
+	voice_label.add_sibling(voice_slider)
+	voice_slider.set_value_no_signal(_bus_percent(AudioManager.VOICE_BUS))
+	voice_slider.value_changed.connect(func(v: float): AudioManager.set_voice_volume(v / 100.0))
 
 ## A bus's volume as the sliders' 0-100.
 func _bus_percent(bus_name: String) -> float:

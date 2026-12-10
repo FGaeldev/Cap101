@@ -220,6 +220,8 @@ func _show_line() -> void:
 				self,
 				portrait_tex
 			)
+			# After show_line, which starts the music fade-out on a first line.
+			AudioManager.play_voice(str(line.get("voice", "")))
 		DialogueUI.show_choices(choices, self)
 	else:
 		DialogueUI.show_line(
@@ -228,6 +230,7 @@ func _show_line() -> void:
 			self,
 			portrait_tex
 		)
+		AudioManager.play_voice(str(line.get("voice", "")))
 	_line_on_screen = true
 
 ## phrase_builder line: suspend normal line display, hand the line to the UI.
