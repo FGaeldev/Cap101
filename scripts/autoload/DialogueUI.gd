@@ -100,6 +100,8 @@ func show_line(
 ) -> void:
 	_current_component = component
 	log_line(speaker, text)
+	# No music while a conversation is open; hide() brings it back.
+	AudioManager.set_music_ducked(true)
 
 	# Restore controls hidden by the NPC menu before rendering the next line.
 	if _npc_menu and is_instance_valid(_npc_menu):
@@ -348,6 +350,9 @@ func hide() -> void:
 		_newspaper_box.close()
 	_current_component = null
 	_log_new = true
+	# Closing the conversation cuts off a voice line still playing.
+	AudioManager.stop_voice()
+	AudioManager.set_music_ducked(false)
 	if _choice_box:
 		_choice_box.hide_choices()
 	if _root:

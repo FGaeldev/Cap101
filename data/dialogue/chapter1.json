@@ -266,6 +266,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "(mumbles) So this is the \\balikbayan cousin, huh.",
+	  "voice": "rose/ch1_s3_02",
 	  "next": 3,
 	  "type": "dialogue",
 	  "word_ids": [
@@ -275,6 +276,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Lola Susan is asking if you are [Player]",
+	  "voice": "rose/ch1_s3_03",
 	  "next": 5,
 	  "type": "dialogue",
 	  "word_ids": []
@@ -289,6 +291,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Also where is Lola Jonabel and your Papa Jobert?",
+	  "voice": "rose/ch1_s3_05",
 	  "next": 4,
 	  "type": "dialogue",
 	  "word_ids": []
@@ -322,6 +325,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "(sighs) Fine. But don't expect me to go easy on you",
+	  "voice": "rose/ch1_s3_09",
 	  "next": 10,
 	  "type": "dialogue",
 	  "word_ids": []
@@ -335,6 +339,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "14 hours doesn't teach you a language. ",
+	  "voice": "rose/ch1_s3_11",
 	  "next": 12,
 	  "type": "dialogue",
 	  "word_ids": []
@@ -365,24 +370,28 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Good. Don't waste my time then, balikbayan.",
+	  "voice": "rose/ch1_s3_13",
 	  "next": 16,
 	  "type": "dialogue"
 	},
 	{
 	  "speaker": "Rose",
 	  "text": "Fair enough. Effort matters more than talent anyway.",
+	  "voice": "rose/ch1_s3_14",
 	  "next": 16,
 	  "type": "dialogue"
 	},
 	{
 	  "speaker": "Rose",
 	  "text": "Then why'd you come? ...whatever. Your loss if you don't try.",
+	  "voice": "rose/ch1_s3_15",
 	  "next": 16,
 	  "type": "dialogue"
 	},
 	{
 	  "speaker": "Rose",
 	  "text": "Sunod kamo. I'll show you the town.",
+	  "voice": "rose/ch1_s3_16",
 	  "next": null,
 	  "word_ids": [
         "w059"
@@ -468,12 +477,14 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Okay, quick drill before we go home. Focus, balikbayan.",
+	  "voice": "rose/ch1_s4_01",
 	  "next": 2,
 	  "type": "dialogue"
 	},
 	{
 	  "speaker": "Rose",
 	  "text": "\"\\Ako\" that means \"I\" or \"me\"",
+	  "voice": "rose/ch1_s4_02",
 	  "next": 3,
 	  "word_ids": [
         "w011"
@@ -483,6 +494,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "\"\\Ikaw\"  means \"you\"",
+	  "voice": "rose/ch1_s4_03",
 	  "next": 4,
 	  "word_ids": [
         "w246"
@@ -492,6 +504,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "\"\\Imaw\" means \"he/she or him/her\"",
+	  "voice": "rose/ch1_s4_04",
 	  "next": 5,
 	  "word_ids": [
         "w084"
@@ -538,6 +551,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Well Done!",
+	  "voice": "rose/ch1_s4_06",
 	  "next": 8,
 	  "word_ids": [],
 	  "type": "dialogue"
@@ -545,6 +559,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Nice try, we can try again later",
+	  "voice": "rose/ch1_s4_07",
 	  "next": 8,
 	  "word_ids": [],
 	  "type": "dialogue"
@@ -552,6 +567,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Next are words used when talking about multiple people",
+	  "voice": "rose/ch1_s4_08",
 	  "next": 9,
 	  "word_ids": [],
 	  "type": "dialogue"
@@ -559,6 +575,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "In \\akeanon we have  two words for \"we\"",
+	  "voice": "rose/ch1_s4_09",
 	  "next": 10,
 	  "word_ids": [
 		"w008",
@@ -569,6 +586,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "There is \"\\kita\" meaning \"we including you\" or \"us\"",
+	  "voice": "rose/ch1_s4_10",
 	  "next": 11,
 	  "word_ids": [
         "w113"
@@ -578,6 +596,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "There is also \"\\kami\" meaning \"we excluding you\"",
+	  "voice": "rose/ch1_s4_11",
 	  "next": 12,
 	  "word_ids": [
         "w101"
@@ -587,6 +606,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Then we have \"\\kamo\" which means \"you\" when talking about multiple people",
+	  "voice": "rose/ch1_s4_12",
 	  "next": 13,
 	  "word_ids": [
         "w102"
@@ -596,6 +616,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Also we have \"\\sanda\" which means \"they or them\" ",
+	  "voice": "rose/ch1_s4_13",
 	  "next": 14,
 	  "word_ids": [
         "w210"
@@ -605,6 +626,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "I have a few more common words to teach you",
+	  "voice": "rose/ch1_s4_14",
 	  "next": 15,
 	  "word_ids": [
         "w210"
@@ -614,6 +636,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Do you want a review now or we can do it later?",
+	  "voice": "rose/ch1_s4_15",
 	  "choices": [
 		{
 		  "label": "Later, keep going for now.",
@@ -631,6 +654,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "That's what I like to hear.",
+	  "voice": "rose/ch1_s4_16",
 	  "next": 18,
 	  "type": "dialogue",
 	  "word_ids": []
@@ -664,6 +688,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Do you know how to count to five(5)?",
+	  "voice": "rose/ch1_s4_17",
 	  "next": 19,
 	  "word_ids": [
         "w033"
@@ -687,6 +712,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Really? Let's play a game then",
+	  "voice": "rose/ch1_s4_18",
 	  "next": 20,
 	  "word_ids": [],
 	  "type": "dialogue"
@@ -735,6 +761,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Ok I'll teach you one(1) to five(5) for now",
+	  "voice": "rose/ch1_s4_19",
 	  "next": 26,
 	  "type": "dialogue",
 	  "word_ids": []
@@ -742,6 +769,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "One(1) is \"\\isaea\"",
+	  "voice": "rose/ch1_s4_20",
 	  "next": 27,
 	  "type": "dialogue",
 	  "word_ids": [
@@ -751,6 +779,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Two(2) is \"\\daywa\"",
+	  "voice": "rose/ch1_s4_21",
 	  "next": 28,
 	  "type": "dialogue",
 	  "word_ids": [
@@ -760,6 +789,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Three(3) is \"\\tatlo\"",
+	  "voice": "rose/ch1_s4_22",
 	  "next": 29,
 	  "type": "dialogue",
 	  "word_ids": [
@@ -769,6 +799,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Four(4) is \"\\ap-at\"",
+	  "voice": "rose/ch1_s4_23",
 	  "next": 30,
 	  "type": "dialogue",
 	  "word_ids": [
@@ -778,6 +809,7 @@
 	{
 	  "speaker": "Rose",
 	  "text": "Five(5) is \"\\lima\"",
+	  "voice": "rose/ch1_s4_24",
 	  "next": 31,
 	  "type": "dialogue",
 	  "word_ids": [
