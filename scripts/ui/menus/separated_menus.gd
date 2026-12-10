@@ -66,6 +66,7 @@ var _tier_count: Label
 var _tier_bar: ProgressBar
 var _tier_hint: Label
 var _dev_btn: Button
+var _store_btn: Button
 var _dict_filter: Control
 var _dict_list: Control
 var _settings_page: Control
@@ -183,9 +184,10 @@ func _build_pause() -> void:
 	achievements_btn.pressed.connect(_open_from_pause.bind("achievements"))
 	achievements_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(achievements_btn)
-	var store_btn := MenuStyle.text_button("Store", MenuStyle.ICON_STORE)
-	store_btn.pressed.connect(_open_from_pause.bind("store"))
-	row.add_child(store_btn)
+	_store_btn = MenuStyle.text_button("Store", MenuStyle.ICON_STORE)
+	_store_btn.name = "StoreButton"
+	_store_btn.pressed.connect(_open_from_pause.bind("store"))
+	row.add_child(_store_btn)
 	# Settings and Help share a row too: with the larger Nunito text, one
 	# button per row pushed Exit off a phone screen again.
 	var row2 := HBoxContainer.new()
@@ -236,6 +238,8 @@ func _build_tier_card() -> PanelContainer:
 
 func _refresh_pause() -> void:
 	_dev_btn.visible = GameState.dev_mode
+	# Hidden until the wallet shows on the HUD; Achievements then fills the row.
+	_store_btn.visible = GameState.store_unlocked()
 	var tier: int = GameState.get_difficulty_tier()
 	var total: int = GameState.get_total_mastery()
 	var thresholds: Array = GameState.DIFFICULTY_TIER_MASTERY
