@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontVariation" path="res://assets/ui/fonts/nunito_body.tres" id="1_body"]
+
+[resource]
+default_font = ExtResource("1_body")
+default_font_size = 19

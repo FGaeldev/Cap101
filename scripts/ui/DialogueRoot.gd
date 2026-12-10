@@ -115,8 +115,14 @@ func _fit_to_content() -> void:
 	dialogue_panel.custom_minimum_size.y = panel_height
 	custom_minimum_size.y = required_height
 	offset_top = -required_height
+	# Setting offsets that are already 0 doesn't shrink Layout after a stale
+	# frame stretched it (it kept ~3500 px and drew the choices off-screen), so
+	# give it this root's size outright, deferred so the engine doesn't warn
+	# about sizing an anchored node; that also puts its offsets back to 0.
 	layout.offset_top = 0.0
 	layout.offset_bottom = 0.0
+	layout.set_deferred("position", Vector2.ZERO)
+	layout.set_deferred("size", size)
 
 ## Hide portrait when speaker has no portrait; otherwise align by speaker role.
 func set_portrait(tex: Texture2D, speaker: String) -> void:

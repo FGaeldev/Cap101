@@ -169,6 +169,7 @@ func _ready() -> void:
 	dict_filter.visible = false
 	dict_list.visible = false
 	dict_filter.filters_changed.connect(dict_list.apply_filter)
+	dict_list.pages_changed.connect(_update_bottom_bar)
 	_tabs["dictionary"]["page"] = dict_filter        # PageLeft
 	_tabs["dictionary"]["page_right"] = dict_list    # PageRight
 	set_tab_lock_condition("dictionary", func(): return not GameState.word_exposures.is_empty())

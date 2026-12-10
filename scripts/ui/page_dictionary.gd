@@ -13,23 +13,35 @@
 # page_relationship.gd's own "~202px row_list height" comment — same page,
 # same budget.
 #
-# ENTRY_HEIGHT is a fixed ceiling, not a measurement of any one entry —
-# meaning_label is hard-capped to 2 wrap lines (max_lines_visible + ellipsis
-# overrun) specifically so every entry has the SAME worst-case height and
-# WORDS_PER_PAGE can be a flat division instead of guessing at wrap behavior.
+# Pages are cut by height (_paginate()): each entry is a word line, 1 or 2
+# gloss lines and a separator, measured from the font, and a page holds as
+# many as fit the page's real height. meaning_label is hard-capped to 2 wrap
+# lines (max_lines_visible + ellipsis overrun) so an entry is never taller
+# than that. It was a flat 4 entries of 47 px until the Nunito switch made
+# the text taller; most glosses fit one line, so sizing every entry for two
+# wasted half the page.
 # Previously this wasn't capped: a long gloss could wrap to 3-4 lines and
-# blow well past whatever WORDS_PER_PAGE assumed, spilling the list past the
+# blow well past whatever the page size assumed, spilling the list past the
 # page art into whatever sits underneath — that was the overflow bug.
 # clip_contents on the root is a hard backstop in case this estimate is off.
 extends Control
 
 @onready var word_list: VBoxContainer = $WordList
 
+## The page breaks moved because the page was resized (its arrows may change).
+signal pages_changed
+
 const LINE_TEXTURE := preload("res://assets/ui/book/line.png")
 
 const PAGE_HEIGHT_BUDGET := 202.0
-const ENTRY_HEIGHT := 47.0   # word line (~17) + 2 capped gloss lines (~24) + separator (~6)
-const WORDS_PER_PAGE := 4    # floor(202/47) = 4, leaves ~14px slack for font-metric drift
+## Used until the page has been laid out once (narrower than any real page,
+## so a gloss is never wrongly counted as one line).
+const PAGE_WIDTH_FALLBACK := 260.0
+## First entry index of each page of _filtered_entries; see _paginate().
+var _page_starts: Array[int] = [0]
+## Measured heights in the list, spacing included: [word line, 1 gloss line,
+## 2 gloss lines, separator]. Empty until first measured.
+var _heights: Array[float] = []
 
 var _filter_query: String = ""
 var _filter_category: String = ""  # "" = all categories
@@ -40,6 +52,14 @@ var _focus_id: String = ""
 
 func _ready() -> void:
 	clip_contents = true
+	# Page breaks depend on the real page size, known only after layout.
+	resized.connect(func():
+		if is_visible_in_tree() and not _filtered_entries.is_empty():
+			var first: int = _offset
+			_paginate()
+			_offset = _page_start_of(first)
+			_render_page()
+			pages_changed.emit())
 
 ## Called by BookUI's generic page-refresh hook. No-op-safe from a cold
 ## start — GameState.word_exposures may be empty pre-Dictionary-unlock.
@@ -56,7 +76,7 @@ func focus_word(word_id: String) -> bool:
 	if index == -1:
 		return false
 	_focus_id = word_id
-	_offset = index - index % WORDS_PER_PAGE
+	_offset = _page_start_of(index)
 	_render_page()
 	return true
 
@@ -70,16 +90,16 @@ func apply_filter(query: String, category: String) -> void:
 
 func next_page() -> void:
 	if has_next_page():
-		_offset += WORDS_PER_PAGE
+		_offset = _page_starts[_page_starts.find(_offset) + 1]
 		_render_page()
 
 func prev_page() -> void:
 	if has_prev_page():
-		_offset -= WORDS_PER_PAGE
+		_offset = _page_starts[_page_starts.find(_offset) - 1]
 		_render_page()
 
 func has_next_page() -> bool:
-	return _offset + WORDS_PER_PAGE < _filtered_entries.size()
+	return _page_starts.find(_offset) + 1 < _page_starts.size()
 
 func has_prev_page() -> bool:
 	return _offset > 0
@@ -95,6 +115,7 @@ func _apply_filter_and_rebuild() -> void:
 		if not _passes_filter(word_data):
 			continue
 		_filtered_entries.append(word_id)
+	_paginate()
 	_render_page()
 
 func _render_page() -> void:
@@ -102,7 +123,8 @@ func _render_page() -> void:
 		word_list.remove_child(child)
 		child.free()
 
-	var page_end: int = mini(_offset + WORDS_PER_PAGE, _filtered_entries.size())
+	var page: int = _page_starts.find(_offset)
+	var page_end: int = _page_starts[page + 1] if page + 1 < _page_starts.size() else _filtered_entries.size()
 	var page_slice: Array = _filtered_entries.slice(_offset, page_end)
 	for word_id in page_slice:
 		_add_entry(word_id, WordBank.get_word(word_id))
@@ -149,7 +171,7 @@ func _add_entry(word_id: String, word_data: Dictionary) -> void:
 	top_row.add_child(enc)
 
 	# Row 2: [meaning] — hard-capped to 2 lines, ellipsis on overrun. This cap
-	# is what makes ENTRY_HEIGHT/WORDS_PER_PAGE trustworthy; without it a long
+	# is what makes _paginate() trustworthy; without it a long
 	# gloss wraps to however many lines it needs and blows the page budget.
 	# [CLAUDE NOTE] gloss field currently blank/unverified for some words
 	# in word_bank.json. Falls back to placeholder until verified.
@@ -163,7 +185,55 @@ func _add_entry(word_id: String, word_data: Dictionary) -> void:
 	meaning_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	word_list.add_child(meaning_label)
 
-	# Separator — line.png, tiled to fill width instead of stretched thin
+	word_list.add_child(_make_separator())
+
+## Cuts _filtered_entries into pages that fit the page height.
+func _paginate() -> void:
+	_page_starts = [0]
+	if _heights.is_empty():
+		_measure_heights()
+	var avail: float = size.y if size.y > 0.0 else PAGE_HEIGHT_BUDGET
+	var width: float = word_list.size.x if word_list.size.x > 0.0 else PAGE_WIDTH_FALLBACK
+	var font: Font = get_theme_font("font", "Label")
+	var used: float = 0.0
+	for i in _filtered_entries.size():
+		var gloss: String = str(WordBank.get_word(_filtered_entries[i]).get("gloss", ""))
+		# Word-smart wrapping can break a little early, so keep a margin.
+		var two_lines: bool = font.get_string_size(gloss, HORIZONTAL_ALIGNMENT_LEFT, -1,
+				UIThemeApplier.FONT_SIZE_S).x > width * 0.9
+		var h: float = _heights[0] + _heights[2 if two_lines else 1] + _heights[3]
+		if used > 0.0 and used + h > avail:
+			_page_starts.append(i)
+			used = 0.0
+		used += h
+
+## First entry index of the page holding entry `index`.
+func _page_start_of(index: int) -> int:
+	var start: int = 0
+	for s in _page_starts:
+		if s <= index:
+			start = s
+	return start
+
+func _measure_heights() -> void:
+	var word := Label.new()
+	word.text = "Ag"
+	word.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_XL)
+	var one := Label.new()
+	one.text = "Ag"
+	one.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_S)
+	var two := Label.new()
+	two.text = "Ag\nAg"
+	two.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_S)
+	_heights.clear()
+	for node: Control in [word, one, two, _make_separator()]:
+		word_list.add_child(node)
+		_heights.append(node.get_combined_minimum_size().y + word_list.get_theme_constant("separation"))
+		word_list.remove_child(node)
+		node.free()
+
+## Separator — line.png, tiled to fill width instead of stretched thin.
+func _make_separator() -> HSeparator:
 	var sep := HSeparator.new()
 	var sep_style := StyleBoxTexture.new()
 	sep_style.texture = LINE_TEXTURE
@@ -171,4 +241,4 @@ func _add_entry(word_id: String, word_data: Dictionary) -> void:
 	sep_style.content_margin_top = 2
 	sep_style.content_margin_bottom = 2
 	sep.add_theme_stylebox_override("separator", sep_style)
-	word_list.add_child(sep)
+	return sep

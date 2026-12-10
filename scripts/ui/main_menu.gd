@@ -48,7 +48,7 @@ func _add_version_label() -> void:
 		return
 	var lbl := Label.new()
 	lbl.text = "v" + v
-	lbl.add_theme_font_size_override("font_size", 14)
+	lbl.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_XS)
 	lbl.modulate = Color(1, 1, 1, 0.6)
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lbl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 8)

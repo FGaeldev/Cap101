@@ -585,9 +585,14 @@ func _build_layout() -> void:
 	_feedback.custom_minimum_size = Vector2(200, 30)
 	right.add_child(_feedback)
 
+	# Caption and score share a row: on their own lines the score fell off the
+	# bottom of a phone screen once the text got bigger.
+	var cloth_row := HBoxContainer.new()
+	right.add_child(cloth_row)
 	var cloth_caption := _label(UIThemeApplier.FONT_SIZE_XS, UIThemeApplier.TEXT_DISABLED)
 	cloth_caption.text = "Your cloth"
-	right.add_child(cloth_caption)
+	cloth_caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cloth_row.add_child(cloth_caption)
 	var loom := PanelContainer.new()
 	var frame := StyleBoxFlat.new()
 	frame.bg_color = CLOTH_BG
@@ -602,7 +607,7 @@ func _build_layout() -> void:
 	_cloth.custom_minimum_size = Vector2(0, 9 * 8)
 	loom.add_child(_cloth)
 	_score_label = _label(UIThemeApplier.FONT_SIZE_XS, UIThemeApplier.TEXT_DEFAULT)
-	right.add_child(_score_label)
+	cloth_row.add_child(_score_label)
 
 func _build_board() -> void:
 	for child in _board.get_children():

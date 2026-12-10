@@ -14,7 +14,7 @@ extends CanvasLayer
 # the old modal QuestCompletePopup and the separate WordReveal toast.
 #
 # Separated menus (BookUI.separate_menus, Dev menu switch) change the HUD:
-#   - Map and Dictionary buttons join the menu button in one row
+#   - Map, Dictionary and Store (hint store) buttons join the menu button in one row
 #   - tapping the clock opens the Calendar, tapping the quest panel opens Quests
 #   - one side-quest row instead of three plus "+N more"
 #   - the TierBar hides; a progress toast at the top of the toast column fills
@@ -100,6 +100,8 @@ const TIER_TOAST_HOLD := 3.5
 const TIER_TOAST_TIER_UP_HOLD := 5.0
 var _menu_row: HBoxContainer
 var _dictionary_button: Button
+## Opens the hint store (G3) straight from the HUD; shown with the wallet.
+var _store_button: Button
 var _map_button: Button
 ## Separated mode's menu button (hamburger icon); the scene's MenuButton keeps
 ## the book look and is hidden meanwhile.
@@ -259,6 +261,7 @@ func _process(_delta: float) -> void:
 		_dictionary_button.visible = GameState.dev_mode or not GameState.word_exposures.is_empty() \
 				or QuestManager.has_active_trigger(DICTIONARY_QUEST_TRIGGER)
 		_map_button.visible = GameState.dev_mode or _map_unlocked()
+		_store_button.visible = GameState.dev_mode or _wallet_shown()
 		_pulse_new_map()
 		_update_tier_toast()
 	var column_top: float = FULLSCREEN_COLUMN_TOP if fullscreen else DEFAULT_COLUMN_TOP
@@ -661,7 +664,7 @@ func _refresh_tier() -> void:
 
 ## Builds the extra HUD controls once; _apply_menu_mode() shows or hides them.
 func _build_separated_menu_controls() -> void:
-	# [Map] [Dictionary] [Menu] row where the menu button was.
+	# [Map] [Dictionary] [Store] [Menu] row where the menu button was.
 	_menu_row = HBoxContainer.new()
 	_menu_row.name = "MenuRow"
 	_menu_row.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -681,6 +684,11 @@ func _build_separated_menu_controls() -> void:
 	_dictionary_button.name = "DictionaryButton"
 	_dictionary_button.pressed.connect(func(): BookUI.open("dictionary"))
 	_menu_row.add_child(_dictionary_button)
+
+	_store_button = MenuStyle.hud_button(MenuStyle.ICON_STORE)
+	_store_button.name = "StoreButton"
+	_store_button.pressed.connect(func(): BookUI.open("store"))
+	_menu_row.add_child(_store_button)
 
 	_menu_row.add_child(menu_button)
 
@@ -706,6 +714,7 @@ func _build_separated_menu_controls() -> void:
 	# Highlight targets for tutorials (data/tutorials/tutorials.json).
 	TutorialManager.register_target("hud_map", _map_button)
 	TutorialManager.register_target("hud_dictionary", _dictionary_button)
+	TutorialManager.register_target("hud_store", _store_button)
 	TutorialManager.register_target("hud_pause", _pause_button)
 	TutorialManager.register_target("hud_clock", clock_panel)
 	# The menu buttons sit right under the clock; an arrow there would look
@@ -757,11 +766,12 @@ func _map_unlocked() -> bool:
 func _apply_menu_mode(enabled: bool) -> void:
 	_map_button.visible = enabled and (GameState.dev_mode or _map_unlocked())
 	_dictionary_button.visible = enabled
+	_store_button.visible = enabled and (GameState.dev_mode or _wallet_shown())
 	_clock_period.visible = enabled
 	clock_label.text = ""  # next _process rewrites it with or without AM/PM
 	_pause_button.visible = enabled
 	menu_button.visible = not enabled
-	for btn: Button in [_map_button, _dictionary_button, _pause_button]:
+	for btn: Button in [_map_button, _dictionary_button, _store_button, _pause_button]:
 		btn.custom_minimum_size = Vector2(MENU_BUTTON_SIZE, MENU_BUTTON_SIZE)
 		btn.custom_maximum_size = Vector2(MENU_BUTTON_SIZE, MENU_BUTTON_SIZE)
 	menu_button.custom_minimum_size = Vector2(BOOK_MENU_BUTTON_SIZE, BOOK_MENU_BUTTON_SIZE)

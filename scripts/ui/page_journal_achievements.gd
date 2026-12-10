@@ -8,7 +8,7 @@
 # After the achievements comes a "Collections" heading row and the story
 # keepsakes (data/collections.json), sharing the same paging.
 #
-# ACHIEVEMENT_ROW_HEIGHT is a fixed ceiling: description is capped to 1 line
+# Every row is the same height: description is capped to 1 line
 # (AUTOWRAP_OFF + clip_text + ellipsis overrun) so every row is the same
 # height — locked achievements show "???"/"Locked." instead of the real
 # title/description, both intentional (don't spoil) and convenient (short,
@@ -17,7 +17,6 @@ extends PageListColumn
 
 ## ~202px page - 32px Header min height (page_list_column.tscn) = ~170px.
 const LIST_HEIGHT_BUDGET := 170.0
-const ACHIEVEMENT_ROW_HEIGHT := 35.0  # title line + desc capped to 1 line + separator
 
 func _get_header_text() -> String:
 	return "Achievements" if partner_column != null else ""
@@ -33,7 +32,12 @@ func _get_items() -> Array:
 	return items
 
 func rows_per_column() -> int:
-	return int(LIST_HEIGHT_BUDGET / ACHIEVEMENT_ROW_HEIGHT)   # 4 -> 8 per spread
+	return maxi(1, int(LIST_HEIGHT_BUDGET / _row_height()))
+
+## Title line + description capped to 1 line + separator.
+func _row_height() -> float:
+	return list_line_height(UIThemeApplier.FONT_SIZE_M) + list_line_height(UIThemeApplier.FONT_SIZE_S) \
+			+ list_separator_height()
 
 func _get_empty_text() -> String:
 	return "No achievements defined."
@@ -67,7 +71,7 @@ func _add_item_row(ach) -> void:
 func _add_section_row(text: String) -> void:
 	var label := Label.new()
 	label.text = text
-	label.custom_minimum_size = Vector2(0, ACHIEVEMENT_ROW_HEIGHT - 4)
+	label.custom_minimum_size = Vector2(0, _row_height() - list_separator_height() - list.get_theme_constant("separation"))
 	label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	label.add_theme_color_override("font_color", UIThemeApplier.TEXT_EMPHASIS)
 	label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_M)

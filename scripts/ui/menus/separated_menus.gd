@@ -40,6 +40,7 @@ const TAB_TO_PANEL := {
 	"relationship": "pause",
 	"bucket_list": "quests",
 	"achievements": "achievements",
+	"store": "store",
 	"dictionary": "dictionary",
 	"map": "map",
 	"calendar": "calendar",
@@ -47,7 +48,7 @@ const TAB_TO_PANEL := {
 }
 ## Size of the book's map spread; page_map.tscn's markers are placed in pixels for it.
 const MAP_SIZE := Vector2(616, 289)
-const PAUSE_WIDTH := 190.0
+const PAUSE_WIDTH := 220.0
 ## Month grid in the one-piece Calendar: header, weekdays, 6 weeks. The dev
 ## skip button (dev mode, a day tapped) may overlap the events heading.
 const CALENDAR_GRID_SIZE := Vector2(340, 186)  # was 212 (G1: empty band above the events)
@@ -182,17 +183,24 @@ func _build_pause() -> void:
 	achievements_btn.pressed.connect(_open_from_pause.bind("achievements"))
 	achievements_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(achievements_btn)
-	var store_btn := MenuStyle.text_button("Store", MenuStyle.ICON_ACTIVE)
+	var store_btn := MenuStyle.text_button("Store", MenuStyle.ICON_STORE)
 	store_btn.pressed.connect(_open_from_pause.bind("store"))
 	row.add_child(store_btn)
+	# Settings and Help share a row too: with the larger Nunito text, one
+	# button per row pushed Exit off a phone screen again.
+	var row2 := HBoxContainer.new()
+	row2.add_theme_constant_override("separation", 4)
+	vbox.add_child(row2)
 	var settings_btn := MenuStyle.text_button("Settings", MenuStyle.ICON_SETTINGS)
 	settings_btn.pressed.connect(_open_from_pause.bind("settings"))
-	vbox.add_child(settings_btn)
+	settings_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row2.add_child(settings_btn)
 	var help_btn := MenuStyle.text_button("Help", MenuStyle.ICON_HELP)
 	help_btn.pressed.connect(func():
 		AudioManager.play_sfx("menu_click")
 		InstructionsPanel.open(get_tree()))
-	vbox.add_child(help_btn)
+	help_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row2.add_child(help_btn)
 	_dev_btn = MenuStyle.text_button("Dev menu", MenuStyle.ICON_DEV)
 	_dev_btn.pressed.connect(_open_from_pause.bind("dev"))
 	vbox.add_child(_dev_btn)
@@ -262,6 +270,7 @@ func _build_panels() -> void:
 	dictionary.add_spread(_dict_filter, _dict_list)
 	_dict_filter.filters_changed.connect(_dict_list.apply_filter)
 	_dict_filter.filters_changed.connect(func(_q, _c): dictionary.update_arrows())
+	_dict_list.pages_changed.connect(dictionary.update_arrows)
 	dictionary.add_dev_toggle("show_all_words", "Show all", func():
 		_dict_list.refresh()
 		dictionary.update_arrows())
