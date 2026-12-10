@@ -240,7 +240,7 @@ func _process(_delta: float) -> void:
 	var fullscreen: bool = DialogueUI.is_fullscreen_active()
 	toasts.visible = not DialogueUI.hides_toasts()  # queued toasts show once it closes
 	clock_panel.visible = not fullscreen
-	_wallet_panel.visible = not fullscreen and (GameState.dev_mode or _wallet_shown())
+	_wallet_panel.visible = not fullscreen and GameState.store_unlocked()
 	# First time the wallet is up with nothing else on screen: explain money.
 	if _wallet_panel.visible and not overlay and not CutsceneManager.is_playing() \
 			and not TutorialManager.is_done("money"):
@@ -261,7 +261,7 @@ func _process(_delta: float) -> void:
 		_dictionary_button.visible = GameState.dev_mode or not GameState.word_exposures.is_empty() \
 				or QuestManager.has_active_trigger(DICTIONARY_QUEST_TRIGGER)
 		_map_button.visible = GameState.dev_mode or _map_unlocked()
-		_store_button.visible = GameState.dev_mode or _wallet_shown()
+		_store_button.visible = GameState.store_unlocked()
 		_pulse_new_map()
 		_update_tier_toast()
 	var column_top: float = FULLSCREEN_COLUMN_TOP if fullscreen else DEFAULT_COLUMN_TOP
@@ -766,7 +766,7 @@ func _map_unlocked() -> bool:
 func _apply_menu_mode(enabled: bool) -> void:
 	_map_button.visible = enabled and (GameState.dev_mode or _map_unlocked())
 	_dictionary_button.visible = enabled
-	_store_button.visible = enabled and (GameState.dev_mode or _wallet_shown())
+	_store_button.visible = enabled and GameState.store_unlocked()
 	_clock_period.visible = enabled
 	clock_label.text = ""  # next _process rewrites it with or without AM/PM
 	_pause_button.visible = enabled
@@ -864,8 +864,7 @@ func _update_clock_period() -> void:
 
 # --- Wallet (docs/ECONOMY_PLAN.md) -------------------------------------------
 
-## Wallet counter: shown once the player lives in Aklan, or holds any money.
-const WALLET_FLAG := "seen_chapter2_scene0"
+## Wallet counter: shown when GameState.store_unlocked() (Aklan, or any money).
 var _wallet_panel: PanelContainer
 var _wallet_label: Label
 
@@ -895,9 +894,6 @@ func _build_wallet() -> void:
 	row.add_child(_wallet_panel)
 	row.add_child(clock_panel)
 	TutorialManager.register_target("hud_wallet", _wallet_panel)
-
-func _wallet_shown() -> bool:
-	return GameState.pesos > 0 or GameState.get_flag(WALLET_FLAG)
 
 func _refresh_wallet() -> void:
 	if _wallet_label != null:

@@ -531,6 +531,11 @@ func set_flag(flag_name: String, value: bool = true) -> void:
 func get_flag(flag_name: String) -> bool:
 	return flags.get(flag_name, false)
 
+## Wallet and Store (HUD basket, pause menu): shown once the player lives in
+## Aklan (Chapter 2) or holds any money. Dev mode always shows them.
+func store_unlocked() -> bool:
+	return dev_mode or pesos > 0 or get_flag("seen_chapter2_scene0")
+
 # --- Word Exposure (Ebbinghaus hook + Dictionary unlock) ---
 # A word enters the player's Dictionary the moment it is first exposed.
 # [CLAUDE NOTE] Per panel feedback: free-text "Notes" system removed.
