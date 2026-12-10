@@ -133,7 +133,29 @@ func add_meta_line(text: String) -> void:
 	label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_S)
 	list.add_child(label)
 
+## Height one line of text at `font_size` takes in the list, spacing included.
+## Measured, not hard-coded, so page sizes follow the font and FONT_SIZE_*.
+func list_line_height(font_size: int) -> float:
+	var label := Label.new()
+	label.text = "Ag"
+	label.add_theme_font_size_override("font_size", font_size)
+	return _measured_height(label)
+
+## Height add_separator() takes in the list, spacing included.
+func list_separator_height() -> float:
+	return _measured_height(_make_separator())
+
+func _measured_height(node: Control) -> float:
+	list.add_child(node)
+	var h: float = node.get_combined_minimum_size().y + list.get_theme_constant("separation")
+	list.remove_child(node)
+	node.free()
+	return h
+
 func add_separator() -> void:
+	list.add_child(_make_separator())
+
+func _make_separator() -> HSeparator:
 	var sep := HSeparator.new()
 	var sep_style := StyleBoxTexture.new()
 	sep_style.texture = LINE_TEXTURE
@@ -141,7 +163,7 @@ func add_separator() -> void:
 	sep_style.content_margin_top = 2
 	sep_style.content_margin_bottom = 2
 	sep.add_theme_stylebox_override("separator", sep_style)
-	list.add_child(sep)
+	return sep
 
 func add_button(label: String, callback: Callable) -> Button:
 	var btn := Button.new()

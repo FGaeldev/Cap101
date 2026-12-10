@@ -77,6 +77,7 @@ const ICON_ACHIEVEMENTS := 18
 const ICON_DEV := 19
 ## Question mark (G1 UI pass; Help used the search icon).
 const ICON_HELP := 20
+const ICON_STORE := 21  # basket: the hint store
 const ICON_PREV := ICON_BACK
 
 ## Icon tints. Icons are drawn white, so these are the colors they show as.

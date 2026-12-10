@@ -153,21 +153,28 @@ func _build_layout() -> void:
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hbox.add_child(vbox)
 
+	# Clue, guesses left and the power-ups (G3) share one row: on two rows the
+	# panel reached the HUD buttons at the 2.5x UI scale once the text grew.
+	var guesses_row := HBoxContainer.new()
+	guesses_row.add_theme_constant_override("separation", 8)
+	vbox.add_child(guesses_row)
 	_clue_label = Label.new()
 	_clue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_clue_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_clue_label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_S)
-	vbox.add_child(_clue_label)
+	guesses_row.add_child(_clue_label)
 
 	_guesses_label = Label.new()
 	_guesses_label.add_theme_font_size_override("font_size", UIThemeApplier.FONT_SIZE_XS)
 	_guesses_label.add_theme_color_override("font_color", UIThemeApplier.TEXT_DISABLED)
-	# Power-ups (G3) share the guesses row, on the right.
-	var guesses_row := HBoxContainer.new()
-	vbox.add_child(guesses_row)
-	_guesses_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_guesses_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	guesses_row.add_child(_guesses_label)
 	_power_ups = PowerUpBar.new([PowerUpBar.LETTER, PowerUpBar.HEART], _use_power_up)
 	guesses_row.add_child(_power_ups)
+	# Keep the row clear of the "?" help button pinned to the panel's corner.
+	var help_gap := Control.new()
+	help_gap.custom_minimum_size.x = HelpButton.BUTTON_SIZE.x + HelpButton.PIN_INSET.x
+	guesses_row.add_child(help_gap)
 
 	_word_label = Label.new()
 	_word_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

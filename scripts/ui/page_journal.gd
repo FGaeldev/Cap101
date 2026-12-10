@@ -9,14 +9,12 @@
 # dev warp/cutscene menu to its own tab (page_dev.gd) — this page is quests
 # only now.
 #
-# QUEST_ROW_HEIGHT is a fixed ceiling: title label is clip_text=true (single
-# line, trims instead of wrapping), so every row is the same height and
-# rows_per_column() can be a flat division instead of guessing at wrap.
+# Every row is one line: the title label is clip_text=true (trims instead of
+# wrapping), so rows_per_column() can divide by a measured row height.
 extends PageListColumn
 
 ## ~202px page - 32px Header min height (page_list_column.tscn) = ~170px.
 const LIST_HEIGHT_BUDGET := 170.0
-const QUEST_ROW_HEIGHT := 22.0   # status/title row + separator
 
 func _get_header_text() -> String:
 	return "Quest Log" if partner_column != null else ""
@@ -29,7 +27,9 @@ func _get_items() -> Array:
 				or GameState.get_flag(q.get("completion_flag", "")))
 
 func rows_per_column() -> int:
-	return int(LIST_HEIGHT_BUDGET / QUEST_ROW_HEIGHT)   # 7 -> 14 per spread
+	# status/title row + separator
+	var row: float = list_line_height(UIThemeApplier.FONT_SIZE_M) + list_separator_height()
+	return maxi(1, int(LIST_HEIGHT_BUDGET / row))
 
 func _get_empty_text() -> String:
 	return "No quests yet."

@@ -13,7 +13,7 @@
 			"de la Cruz & Zorc, A Study of the Aklanon Dialect (1968), Vol. 1 Grammar and Vol. 2 Dictionary"
 		]},
 		{"title": "Fonts", "lines": [
-			"Alegreya SC by Huerta Tipográfica (SIL Open Font License)",
+			"Nunito by The Nunito Project Authors (SIL Open Font License)",
 			"Kenney Pixel by Kenney (CC0)"
 		]},
 		{"title": "Engine", "lines": ["Made with Godot Engine (MIT License)"]},

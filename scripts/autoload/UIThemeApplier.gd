@@ -31,11 +31,11 @@ const HEADER_SLICE_MARGIN := 8
 # Same strip with its tab on the right, for readouts on the right of the screen.
 const HEADER_RIGHT := preload("res://assets/ui/book/quest_right.png")
 
-# Display face — HERO/XXL sizes only (main menu title, modal headers).
+# Display face (Nunito ExtraBold; body is Nunito SemiBold) — HERO/XXL sizes only (main menu title, modal headers).
 # Body text uses the project-wide default font (Project Settings > GUI >
 # Theme > Custom Font), not this — don't add a FONT_BODY const/override here,
 # it'd just duplicate the default and risk drifting out of sync with it.
-const FONT_DISPLAY := preload("res://assets/ui/fonts/AlegreyaSC-Bold.ttf")
+const FONT_DISPLAY := preload("res://assets/ui/fonts/nunito_display.tres")
 
 # Button Sprite Size
 const CELL_W := 64
@@ -75,14 +75,14 @@ const COLOR_SUCCESS := Color("2E7D4F")  # correct-answer feedback, challenge/puz
 const COLOR_ERROR   := Color("C8102E")  # wrong-answer feedback, challenge/puzzle panels
 const COLOR_POINTER := Color("FFBB34")  # tutorial arrow, visible on both the world and the Book
 
-# Font size scale
-const FONT_SIZE_HERO    := 38  # full-screen display text — main menu title only
-const FONT_SIZE_XXL     := 20  # modal/popup headers — quest complete title; larger for Android readability
-const FONT_SIZE_XL      := 18  # emphasized inline text — dictionary word (akeanon), card highlights
-const FONT_SIZE_L       := 16  # supporting subtitle / instructional text — puzzle hints, menu subtitle
-const FONT_SIZE_M       := 16  # default body/button text — most buttons, panel titles, feedback text
-const FONT_SIZE_S       := 14  # secondary/compact text — meta labels, quest names, small buttons
-const FONT_SIZE_XS      := 12  # smallest — tags, encounter counts, fine-print annotations; avoid unreadable microtext
+# Font size scale (v1.2.x: ~20% larger with the Nunito switch; players asked for bigger text)
+const FONT_SIZE_HERO    := 44  # full-screen display text — main menu title only
+const FONT_SIZE_XXL     := 24  # modal/popup headers — quest complete title; larger for Android readability
+const FONT_SIZE_XL      := 22  # emphasized inline text — dictionary word (akeanon), card highlights
+const FONT_SIZE_L       := 19  # supporting subtitle / instructional text — puzzle hints, menu subtitle
+const FONT_SIZE_M       := 19  # default body/button text — most buttons, panel titles, feedback text
+const FONT_SIZE_S       := 17  # secondary/compact text — meta labels, quest names, small buttons
+const FONT_SIZE_XS      := 14  # smallest — tags, encounter counts, fine-print annotations; avoid unreadable microtext
 
 # Icon Button Sprite Size
 const ICON_CELL_W := 24
